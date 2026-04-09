@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Master JavaScript fundamentals with interactive examples, live code editor, and hands-on exercises. A comprehensive learning platform for students.">
+    <meta name="keywords" content="JavaScript, learn JS, programming, web development, tutorial, interactive">
+    <meta property="og:title" content="JS Mastery — Interactive JavaScript Learning Platform">
+    <meta property="og:description" content="Learn JavaScript the fun way with live code examples and interactive exercises.">
+    <title>JS Mastery — Learn JavaScript Interactively</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">                  
+</head>
+<body>
+    <!-- Mobile Header -->
+    <header class="mobile-header" id="mobileHeader">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="mobile-logo">
+            <span class="logo-icon"><i class="fab fa-js-square"></i></span>
+            <span>JS Mastery</span>
+        </div>
+    </header>
+
+    <!-- Sidebar Overlay for mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon"><i class="fab fa-js-square"></i></span>
+                <h1>JS Mastery</h1>
+            </div>
+            <p class="tagline">Master JavaScript Step by Step</p>
+        </div>
+
+        <div class="progress-section">
+            <div class="progress-info">
+                <span>Your Progress</span>
+                <span class="progress-percent" id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <nav class="topic-nav" id="topicNav">
+            <!-- Topics will be rendered by JS -->
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="reset-btn" id="resetProgress" title="Reset all progress">
+                <i class="fas fa-rotate-left"></i>
+                <span>Reset Progress</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Hero / Welcome Screen -->
+        <section class="welcome-screen" id="welcomeScreen">
+            <div class="welcome-glow"></div>
+            <div class="welcome-inner">
+                <div class="welcome-badge">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Interactive Learning</span>
+                </div>
+                <h2 class="welcome-title">
+                    Welcome to <span class="gradient-text">JS Mastery</span>
+                </h2>
+                <p class="welcome-desc">
+                    Master JavaScript from fundamentals to advanced concepts with
+                    <strong>interactive code examples</strong>, real-time output, and
+                    hands-on exercises. Pick a topic from the sidebar to start learning!
+                </p>
+                <div class="welcome-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-book-open"></i>
+                        <span class="stat-number">14</span>
+                        <span class="stat-label">Topics</span>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-code"></i>
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Code Examples</span>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-rocket"></i>
+                        <span class="stat-number">Live</span>
+                        <span class="stat-label">Code Runner</span>
+                    </div>
+                </div>
+                <button class="start-btn" id="startLearning">
+                    <span>Start Learning</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Topic Content Screen -->
+        <section class="topic-screen" id="topicScreen" style="display:none;">
+            <!-- Topic Header -->
+            <div class="topic-header" id="topicHeader">
+                <div class="topic-badge" id="topicBadge">
+                    <i class="fas fa-circle" id="topicIcon"></i>
+                    <span id="topicNumber">Topic 1</span>
+                </div>
+                <h2 class="topic-title" id="topicTitle">Variables & Data Types</h2>
+                <div class="topic-nav-btns">
+                    <button class="nav-btn" id="prevTopic" title="Previous Topic">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="nav-btn" id="nextTopic" title="Next Topic">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Explanation Section -->
+            <div class="explanation-card" id="explanationCard">
+                <div class="explanation-content" id="explanationContent">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+
+            <!-- Code Examples -->
+            <div class="code-section" id="codeSection">
+                <div class="code-tabs" id="codeTabs">
+                    <!-- Example tabs rendered by JS -->
+                </div>
+
+                <div class="code-editor-wrapper">
+                    <div class="code-toolbar">
+                        <div class="toolbar-left">
+                            <span class="file-label"><i class="fab fa-js"></i> example.js</span>
+                        </div>
+                        <div class="toolbar-right">
+                            <button class="toolbar-btn copy-btn" id="copyCode" title="Copy Code">
+                                <i class="fas fa-copy"></i>
+                                <span>Copy</span>
+                            </button>
+                            <button class="toolbar-btn run-btn" id="runCode" title="Run Code">
+                                <i class="fas fa-play"></i>
+                                <span>Run</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="code-editor" id="codeEditor" contenteditable="true" spellcheck="false">
+                        <!-- Code content rendered by JS -->
+                    </div>
+                </div>
+
+                <div class="output-panel">
+                    <div class="output-toolbar">
+                        <span class="output-label"><i class="fas fa-terminal"></i> Output</span>
+                        <button class="toolbar-btn clear-btn" id="clearOutput" title="Clear Output">
+                            <i class="fas fa-eraser"></i>
+                            <span>Clear</span>
+                        </button>
+                    </div>
+                    <div class="output-content" id="outputContent">
+                        <span class="output-placeholder">Click "Run" to see the output here...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Points Section -->
+            <div class="key-points-card" id="keyPointsCard">
+                <h3><i class="fas fa-lightbulb"></i> Key Takeaways</h3>
+                <ul id="keyPointsList">
+                    <!-- Filled by JS -->
+                </ul>
+            </div>
+
+            <!-- Mark Complete Button -->
+            <div class="complete-section">
+                <button class="complete-btn" id="markComplete">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Mark as Complete</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What is an API? | Learn How APIs Work</title>
+<meta name="description" content="Learn what APIs are, how they work, types of APIs, HTTP methods, and real-world examples explained simply for beginners.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0e1a;--surface:rgba(255,255,255,0.04);--glass:rgba(255,255,255,0.06);--border:rgba(255,255,255,0.08);--text:#e2e8f0;--text-dim:#94a3b8;--accent:#f59e0b;--accent2:#ef4444;--accent3:#10b981;--gradient:linear-gradient(135deg,#f59e0b,#ef4444,#10b981)}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.7}
+body::before{content:'';position:fixed;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 70% 20%,rgba(245,158,11,0.07),transparent 50%),radial-gradient(circle at 30% 80%,rgba(16,185,129,0.06),transparent 50%);z-index:0;animation:bgShift 20s ease-in-out infinite alternate}
+@keyframes bgShift{to{transform:translate(-5%,3%) rotate(-2deg)}}
+.container{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+nav{position:fixed;top:0;width:100%;padding:18px 0;z-index:100;backdrop-filter:blur(20px);background:rgba(10,14,26,0.7);border-bottom:1px solid var(--border)}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1.4rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-link{color:var(--text-dim);text-decoration:none;font-weight:500;font-size:.9rem;padding:8px 20px;border-radius:10px;border:1px solid var(--border);transition:all .3s}
+.nav-link:hover{background:var(--glass);color:#fff;border-color:var(--accent)}
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:80px;text-align:center}
+.hero-content{width:100%}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:50px;background:var(--glass);border:1px solid var(--border);font-size:.85rem;color:var(--accent);margin-bottom:24px;animation:fadeUp .8s ease}
+.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;line-height:1.1;margin-bottom:20px;animation:fadeUp 1s ease}
+.hero h1 span{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1.15rem;color:var(--text-dim);max-width:650px;margin:0 auto 40px;animation:fadeUp 1.2s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero-visual{display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap;margin-top:40px;animation:fadeUp 1.4s ease}
+.hv-box{padding:28px 24px;border-radius:20px;background:var(--glass);border:1px solid var(--border);text-align:center;min-width:150px;transition:all .4s}
+.hv-box:hover{transform:translateY(-6px);background:rgba(255,255,255,0.08)}
+.hv-box i{font-size:2.5rem;margin-bottom:10px;display:block}
+.hv-box .lbl{font-weight:700;font-size:.95rem}
+.hv-box .sub{font-size:.75rem;color:var(--text-dim);margin-top:4px}
+.hv-arrow{font-size:2rem;color:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+section{padding:100px 0}
+.section-label{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:50px;background:var(--glass);border:1px solid var(--border);font-size:.8rem;color:var(--accent);margin-bottom:16px;text-transform:uppercase;letter-spacing:1px}
+.section-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin-bottom:16px}
+.section-title span{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.section-desc{color:var(--text-dim);font-size:1.05rem;max-width:700px;margin-bottom:50px}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.card{background:var(--glass);border:1px solid var(--border);border-radius:20px;padding:36px 30px;transition:all .4s;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gradient);opacity:0;transition:opacity .4s}
+.card:hover{transform:translateY(-6px);background:rgba(255,255,255,0.08);border-color:rgba(245,158,11,0.3)}
+.card:hover::before{opacity:1}
+.card-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:20px}
+.card h3{font-size:1.2rem;font-weight:700;margin-bottom:10px}
+.card p{color:var(--text-dim);font-size:.95rem}
+.icon-amber{background:rgba(245,158,11,0.15);color:#fbbf24}
+.icon-green{background:rgba(16,185,129,0.15);color:#34d399}
+.icon-rose{background:rgba(239,68,94,0.15);color:#fb7185}
+.icon-purple{background:rgba(139,92,246,0.15);color:#a78bfa}
+.icon-blue{background:rgba(59,130,246,0.15);color:#60a5fa}
+.icon-cyan{background:rgba(6,182,212,0.15);color:#22d3ee}
+/* ANALOGY */
+.analogy{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:40px 0;align-items:center}
+.analogy-card{background:var(--glass);border:1px solid var(--border);border-radius:20px;padding:40px 30px;text-align:center}
+.analogy-card i{font-size:3rem;margin-bottom:16px}
+.analogy-card h3{font-size:1.15rem;font-weight:700;margin-bottom:10px}
+.analogy-card p{color:var(--text-dim);font-size:.9rem}
+/* HTTP METHODS */
+.methods-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:40px}
+.method-card{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:28px 24px;transition:all .3s}
+.method-card:hover{transform:translateY(-4px);background:rgba(255,255,255,0.08)}
+.method-badge{display:inline-block;padding:4px 14px;border-radius:8px;font-size:.8rem;font-weight:700;margin-bottom:14px;letter-spacing:.5px}
+.method-get .method-badge{background:rgba(16,185,129,0.2);color:#34d399}
+.method-post .method-badge{background:rgba(59,130,246,0.2);color:#60a5fa}
+.method-put .method-badge{background:rgba(245,158,11,0.2);color:#fbbf24}
+.method-delete .method-badge{background:rgba(239,68,94,0.2);color:#fb7185}
+.method-card h3{font-size:1.05rem;font-weight:700;margin-bottom:8px}
+.method-card p{color:var(--text-dim);font-size:.85rem}
+/* CODE */
+.code-block{background:rgba(0,0,0,0.4);border:1px solid var(--border);border-radius:16px;padding:24px 28px;font-family:'Courier New',monospace;font-size:.85rem;overflow-x:auto;margin:30px 0;position:relative}
+.code-block-label{position:absolute;top:12px;right:16px;font-size:.7rem;background:var(--glass);padding:4px 12px;border-radius:8px;color:var(--text-dim);font-family:'Inter',sans-serif}
+.ck{color:#64748b}.cs{color:#f472b6}.cv{color:#34d399}.cn{color:#fbbf24}.cp{color:#818cf8}
+/* TABLE */
+.tech-table{width:100%;border-collapse:separate;border-spacing:0;margin-top:40px;border-radius:16px;overflow:hidden;border:1px solid var(--border)}
+.tech-table th{background:rgba(245,158,11,0.12);text-align:left;padding:16px 24px;font-weight:600;font-size:.9rem;color:var(--accent)}
+.tech-table td{padding:16px 24px;border-top:1px solid var(--border);font-size:.9rem}
+.tech-table tr:hover td{background:rgba(255,255,255,0.03)}
+.tech-table td:first-child{font-weight:600;color:#fbbf24}
+/* EXAMPLES */
+.examples-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:40px}
+.example-card{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:28px 20px;text-align:center;transition:all .3s}
+.example-card:hover{transform:translateY(-4px);background:rgba(255,255,255,0.08)}
+.example-card i{font-size:2rem;margin-bottom:12px;display:block}
+.example-card h4{font-size:.95rem;font-weight:700;margin-bottom:6px}
+.example-card p{font-size:.8rem;color:var(--text-dim)}
+/* INTERACTIVE */
+.try-api{background:var(--glass);border:1px solid var(--border);border-radius:20px;padding:40px;margin-top:50px}
+.try-api h3{font-size:1.3rem;font-weight:700;margin-bottom:8px}
+.try-api .sub{color:var(--text-dim);font-size:.9rem;margin-bottom:24px}
+.api-btn{padding:12px 28px;border-radius:12px;border:none;font-family:'Inter',sans-serif;font-weight:600;font-size:.9rem;cursor:pointer;transition:all .3s;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff}
+.api-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(245,158,11,0.3)}
+.api-result{margin-top:20px;background:rgba(0,0,0,0.4);border:1px solid var(--border);border-radius:12px;padding:20px;font-family:'Courier New',monospace;font-size:.85rem;min-height:60px;white-space:pre-wrap;display:none}
+footer{padding:60px 0 40px;border-top:1px solid var(--border);text-align:center}
+footer p{color:var(--text-dim);font-size:.85rem}
+footer .heart{color:#ef4444;animation:heartbeat 1.5s infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:768px){.analogy{grid-template-columns:1fr}.methods-grid{grid-template-columns:1fr}.cards-grid{grid-template-columns:1fr}.examples-grid{grid-template-columns:1fr 1fr}section{padding:60px 0}}
+</style>
+</head>
+<body>
+
+<nav><div class="container">
+<div class="logo"><i class="fas fa-plug"></i> APILearn</div>
+<a href="../what-is-web/index.html" class="nav-link">← Learn the Web</a>
+</div></nav>
+
+<section class="hero"><div class="container"><div class="hero-content">
+<div class="badge"><i class="fas fa-graduation-cap"></i> Beginner Friendly Guide</div>
+<h1>What is an <span>API</span>?</h1>
+<p>Discover how Application Programming Interfaces power modern apps, connect services, and make software communicate seamlessly.</p>
+<div class="hero-visual">
+<div class="hv-box"><i class="fas fa-mobile-screen" style="color:#60a5fa"></i><div class="lbl">Your App</div><div class="sub">Makes a request</div></div>
+<div class="hv-arrow"><i class="fas fa-arrows-left-right"></i></div>
+<div class="hv-box"><i class="fas fa-plug" style="color:#fbbf24"></i><div class="lbl">API</div><div class="sub">Processes it</div></div>
+<div class="hv-arrow"><i class="fas fa-arrows-left-right"></i></div>
+<div class="hv-box"><i class="fas fa-database" style="color:#34d399"></i><div class="lbl">Server</div><div class="sub">Returns data</div></div>
+</div>
+</div></div></section>
+
+<!-- DEFINITION -->
+<section><div class="container reveal">
+<div class="section-label"><i class="fas fa-book"></i> Definition</div>
+<h2 class="section-title">API = Application <span>Programming Interface</span></h2>
+<div class="section-desc">An API is a set of rules that allows different software applications to communicate with each other. Think of it as a messenger that takes your request, tells the system what you want, and returns the response.</div>
+<div class="analogy">
+<div class="analogy-card"><i class="fas fa-utensils" style="color:#fbbf24"></i><h3>🍽️ Restaurant Analogy</h3><p>You (client) tell the <strong>waiter (API)</strong> what you want. The waiter goes to the <strong>kitchen (server)</strong> and brings back your <strong>food (data)</strong>. You never go to the kitchen yourself!</p></div>
+<div class="analogy-card"><i class="fas fa-plug" style="color:#34d399"></i><h3>🔌 Power Outlet Analogy</h3><p>A power outlet is an API — you don't need to know how electricity is generated. You just <strong>plug in</strong> and get power. APIs hide complexity and give you a simple interface.</p></div>
+</div>
+</div></section>
+
+<!-- HOW IT WORKS -->
+<section><div class="container reveal">
+<div class="section-label"><i class="fas fa-gears"></i> How It Works</div>
+<h2 class="section-title">How Does an <span>API Work?</span></h2>
+<div class="section-desc">APIs follow a simple Request → Process → Response cycle.</div>
+<div class="cards-grid">
+<div class="card"><div class="card-icon icon-blue"><i class="fas fa-paper-plane"></i></div><h3>1. Client Sends Request</h3><p>Your app sends an HTTP request to an API endpoint URL, specifying what data or action it needs.</p></div>
+<div class="card"><div class="card-icon icon-amber"><i class="fas fa-microchip"></i></div><h3>2. Server Processes</h3><p>The server receives the request, processes it (queries database, runs logic), and prepares a response.</p></div>
+<div class="card"><div class="card-icon icon-green"><i class="fas fa-reply"></i></div><h3>3. Response Returns</h3><p>The server sends back data (usually JSON), along with a status code indicating success or failure.</p></div>
+</div>
+<div class="code-block"><div class="code-block-label">API Request & Response</div>
+<span class="ck">// Making an API request using JavaScript</span>
+<span class="cp">fetch</span>(<span class="cv">'https://api.example.com/users/1'</span>)
+  .<span class="cp">then</span>(response => response.<span class="cp">json</span>())
+  .<span class="cp">then</span>(data => <span class="cp">console.log</span>(data));
+
+<span class="ck">// Server responds with JSON:</span>
+{
+  <span class="cn">"id"</span>: <span class="cv">1</span>,
+  <span class="cn">"name"</span>: <span class="cv">"John Doe"</span>,
+  <span class="cn">"email"</span>: <span class="cv">"john@example.com"</span>
+}</div>
+</div></section>
+
+<!-- HTTP METHODS -->
+<section><div class="container reveal">
+<div class="section-label"><i class="fas fa-code"></i> HTTP Methods</div>
+<h2 class="section-title">API <span>HTTP Methods</span></h2>
+<div class="section-desc">APIs use HTTP methods to specify what action you want to perform on data. These are the four most common ones (CRUD).</div>
+<div class="methods-grid">
+<div class="method-card method-get"><div class="method-badge">GET</div><h3>Read Data</h3><p>Retrieve information from the server. Example: Get a list of users or a single product.</p></div>
+<div class="method-card method-post"><div class="method-badge">POST</div><h3>Create Data</h3><p>Send new data to the server. Example: Register a new user or submit a form.</p></div>
+<div class="method-card method-put"><div class="method-badge">PUT</div><h3>Update Data</h3><p>Modify existing data on the server. Example: Update a user's email address or profile.</p></div>
+<div class="method-card method-delete"><div class="method-badge">DELETE</div><h3>Delete Data</h3><p>Remove data from the server. Example: Delete a user account or remove an item.</p></div>
+</div>
+</div></section>
+
+<!-- STATUS CODES -->
+<section><div class="container reveal">
+<div class="section-label"><i class="fas fa-signal"></i> Status Codes</div>
+<h2 class="section-title">API <span>Status Codes</span></h2>
+<div class="section-desc">When an API responds, it includes a status code that tells you whether the request succeeded or failed.</div>
+<table class="tech-table">
+<tr><th>Code</th><th>Meaning</th><th>Description</th></tr>
+<tr><td>200</td><td>OK ✅</td><td>The request was successful and data is returned</td></tr>
+<tr><td>201</td><td>Created ✅</td><td>A new resource was successfully created</td></tr>
+<tr><td>400</td><td>Bad Request ❌</td><td>The request was malformed or has invalid data</td></tr>
+<tr><td>401</td><td>Unauthorized 🔒</td><td>Authentication is required or has failed</td></tr>
+<tr><td>404</td><td>Not Found 🔍</td><td>The requested resource doesn't exist</td></tr>
+<tr><td>500</td><td>Server Error 💥</td><td>Something went wrong on the server side</td></tr>
+</table>
+</div></section>
+
+<!-- TYPES OF APIS -->
+<section><div class="container reveal">
+<div class="section-label"><i class="fas fa-layer-group"></i> Types</div>
+<h2 class="section-title">Types of <span>APIs</span></h2>
+<div class="cards-grid">
+<div class="card"><div class="card-icon icon-green"><i class="fas fa-globe"></i></div><h3>REST API</h3><p>Most popular style. Uses HTTP methods and URLs to access resources. Returns JSON data. Stateless and scalable.</p></div>
+<div class="card"><div class="card-icon icon-purple"><i class="fas fa-project-diagram"></i></div><h3>GraphQL</h3><p>Lets clients request exactly the data they need — no more, no less. Created by Facebook. Uses a single endpoint.</p></div>
+<div class="card"><div class="card-icon icon-cyan"><i class="fas fa-bolt"></i></div><h3>WebSocket</h3><p>Enables real-time two-way communication. Perfect for chat apps, live notifications, and gaming.</p></div>
+</div>
+</div></section>
+
+<!-- REAL WORLD EXAMPLES -->
+<section><div class="container reveal">
+<div class="section-label"><i class="fas fa-rocket"></i> Real World</div>
+<h2 class="section-title">APIs <span>Everywhere</span></h2>
+<div class="section-desc">You use APIs every day without realizing it! Here are some real-world examples.</div>
+<div class="examples-grid">
+<div class="example-card"><i class="fas fa-cloud-sun" style="color:#fbbf24"></i><h4>Weather Apps</h4><p>OpenWeather API provides forecast data</p></div>
+<div class="example-card"><i class="fas fa-credit-card" style="color:#818cf8"></i><h4>Payments</h4><p>Stripe API handles online transactions</p></div>
+<div class="example-card"><i class="fas fa-map-location-dot" style="color:#34d399"></i><h4>Maps</h4><p>Google Maps API shows locations & routes</p></div>
+<div class="example-card"><i class="fab fa-twitter" style="color:#60a5fa"></i><h4>Social Media</h4><p>Twitter API lets apps post tweets</p></div>
+<div class="example-card"><i class="fas fa-envelope" style="color:#fb7185"></i><h4>Email</h4><p>SendGrid API sends automated emails</p></div>
+<div class="example-card"><i class="fas fa-robot" style="color:#c084fc"></i><h4>AI Services</h4><p>OpenAI API powers chatbots & AI tools</p></div>
+</div>
+
+<!-- TRY IT -->
+<div class="try-api">
+<h3>🧪 Try a Live API!</h3>
+<div class="sub">Click the button below to fetch a random user from a free public API.</div>
+<button class="api-btn" id="fetchBtn" onclick="fetchUser()"><i class="fas fa-bolt"></i> Fetch Random User</button>
+<div class="api-result" id="apiResult"></div>
+</div>
+</div></section>
+
+<footer><div class="container">
+<p>Made with <span class="heart">❤</span> for students learning APIs & web development</p>
+</div></footer>
+
+<script>
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){el.target.classList.add('visible');obs.unobserve(el.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+async function fetchUser(){
+  const btn=document.getElementById('fetchBtn');
+  const result=document.getElementById('apiResult');
+  btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Fetching...';
+  result.style.display='block';
+  result.textContent='Loading...';
+  try{
+    const res=await fetch('https://randomuser.me/api/');
+    const data=await res.json();
+    const u=data.results[0];
+    result.textContent=JSON.stringify({
+      name:u.name.first+' '+u.name.last,
+      email:u.email,
+      country:u.location.country,
+      age:u.dob.age
+    },null,2);
+  }catch(e){result.textContent='Error: '+e.message}
+  btn.innerHTML='<i class="fas fa-bolt"></i> Fetch Another User';
+}
+</script>
+</body>
+</html>

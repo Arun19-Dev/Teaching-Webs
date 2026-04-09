@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn all HTML input types with interactive examples">
+    <title>HTML Input Tags Learning</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">
+                <span class="logo-icon">📝</span>
+                HTML Input Tags
+            </h1>
+            <p class="tagline">Learn all HTML input types with interactive examples</p>
+            <button class="clear-all-btn" onclick="clearAllData()">
+                <span>🗑️</span> Clear All Data
+            </button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- Text Input Types Section -->
+            <section class="input-section">
+                <h2 class="section-title">
+                    <span class="section-icon">✏️</span>
+                    Text Input Types
+                </h2>
+                <div class="input-grid">
+                    
+                    <!-- Text Input -->
+                    <div class="input-card" data-input-type="text">
+                        <div class="card-header">
+                            <h3>Text Input</h3>
+                            <code>&lt;input type="text"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Basic single-line text input for general text.</p>
+                            <div class="input-wrapper">
+                                <input type="text" id="input-text" name="text" placeholder="Enter some text...">
+                                <button class="submit-btn" onclick="submitInput('text', 'input-text')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-text">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Password Input -->
+                    <div class="input-card" data-input-type="password">
+                        <div class="card-header">
+                            <h3>Password Input</h3>
+                            <code>&lt;input type="password"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Masked input for sensitive data like passwords.</p>
+                            <div class="input-wrapper">
+                                <input type="password" id="input-password" name="password" placeholder="Enter password...">
+                                <button class="submit-btn" onclick="submitInput('password', 'input-password')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-password">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Email Input -->
+                    <div class="input-card" data-input-type="email">
+                        <div class="card-header">
+                            <h3>Email Input</h3>
+                            <code>&lt;input type="email"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Input with built-in email validation.</p>
+                            <div class="input-wrapper">
+                                <input type="email" id="input-email" name="email" placeholder="example@email.com">
+                                <button class="submit-btn" onclick="submitInput('email', 'input-email')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-email">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tel Input -->
+                    <div class="input-card" data-input-type="tel">
+                        <div class="card-header">
+                            <h3>Telephone Input</h3>
+                            <code>&lt;input type="tel"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Input for phone numbers (shows numeric keyboard on mobile).</p>
+                            <div class="input-wrapper">
+                                <input type="tel" id="input-tel" name="tel" placeholder="+1 234 567 8900">
+                                <button class="submit-btn" onclick="submitInput('tel', 'input-tel')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-tel">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- URL Input -->
+                    <div class="input-card" data-input-type="url">
+                        <div class="card-header">
+                            <h3>URL Input</h3>
+                            <code>&lt;input type="url"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Input with URL validation.</p>
+                            <div class="input-wrapper">
+                                <input type="url" id="input-url" name="url" placeholder="https://example.com">
+                                <button class="submit-btn" onclick="submitInput('url', 'input-url')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-url">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Search Input -->
+                    <div class="input-card" data-input-type="search">
+                        <div class="card-header">
+                            <h3>Search Input</h3>
+                            <code>&lt;input type="search"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Styled for search functionality with clear button.</p>
+                            <div class="input-wrapper">
+                                <input type="search" id="input-search" name="search" placeholder="Search something...">
+                                <button class="submit-btn" onclick="submitInput('search', 'input-search')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-search">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Number Input Types Section -->
+            <section class="input-section">
+                <h2 class="section-title">
+                    <span class="section-icon">🔢</span>
+                    Number Input Types
+                </h2>
+                <div class="input-grid">
+                    
+                    <!-- Number Input -->
+                    <div class="input-card" data-input-type="number">
+                        <div class="card-header">
+                            <h3>Number Input</h3>
+                            <code>&lt;input type="number"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Numeric input with increment/decrement controls.</p>
+                            <div class="input-wrapper">
+                                <input type="number" id="input-number" name="number" placeholder="0" min="0" max="100">
+                                <button class="submit-btn" onclick="submitInput('number', 'input-number')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-number">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Range Input -->
+                    <div class="input-card" data-input-type="range">
+                        <div class="card-header">
+                            <h3>Range Input</h3>
+                            <code>&lt;input type="range"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Slider control for selecting a value within a range.</p>
+                            <div class="input-wrapper range-wrapper">
+                                <input type="range" id="input-range" name="range" min="0" max="100" value="50" oninput="updateRangeValue(this)">
+                                <span class="range-value" id="range-value-display">50</span>
+                                <button class="submit-btn" onclick="submitInput('range', 'input-range')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-range">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Date/Time Input Types Section -->
+            <section class="input-section">
+                <h2 class="section-title">
+                    <span class="section-icon">📅</span>
+                    Date & Time Input Types
+                </h2>
+                <div class="input-grid">
+                    
+                    <!-- Date Input -->
+                    <div class="input-card" data-input-type="date">
+                        <div class="card-header">
+                            <h3>Date Input</h3>
+                            <code>&lt;input type="date"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Date picker for selecting a date.</p>
+                            <div class="input-wrapper">
+                                <input type="date" id="input-date" name="date">
+                                <button class="submit-btn" onclick="submitInput('date', 'input-date')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-date">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Time Input -->
+                    <div class="input-card" data-input-type="time">
+                        <div class="card-header">
+                            <h3>Time Input</h3>
+                            <code>&lt;input type="time"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Time picker for selecting a time.</p>
+                            <div class="input-wrapper">
+                                <input type="time" id="input-time" name="time">
+                                <button class="submit-btn" onclick="submitInput('time', 'input-time')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-time">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Datetime-local Input -->
+                    <div class="input-card" data-input-type="datetime-local">
+                        <div class="card-header">
+                            <h3>DateTime Local</h3>
+                            <code>&lt;input type="datetime-local"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Combined date and time picker.</p>
+                            <div class="input-wrapper">
+                                <input type="datetime-local" id="input-datetime-local" name="datetime-local">
+                                <button class="submit-btn" onclick="submitInput('datetime-local', 'input-datetime-local')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-datetime-local">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Month Input -->
+                    <div class="input-card" data-input-type="month">
+                        <div class="card-header">
+                            <h3>Month Input</h3>
+                            <code>&lt;input type="month"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Picker for selecting a month and year.</p>
+                            <div class="input-wrapper">
+                                <input type="month" id="input-month" name="month">
+                                <button class="submit-btn" onclick="submitInput('month', 'input-month')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-month">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Week Input -->
+                    <div class="input-card" data-input-type="week">
+                        <div class="card-header">
+                            <h3>Week Input</h3>
+                            <code>&lt;input type="week"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Picker for selecting a week of the year.</p>
+                            <div class="input-wrapper">
+                                <input type="week" id="input-week" name="week">
+                                <button class="submit-btn" onclick="submitInput('week', 'input-week')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-week">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Selection Input Types Section -->
+            <section class="input-section">
+                <h2 class="section-title">
+                    <span class="section-icon">☑️</span>
+                    Selection Input Types
+                </h2>
+                <div class="input-grid">
+                    
+                    <!-- Checkbox Input -->
+                    <div class="input-card" data-input-type="checkbox">
+                        <div class="card-header">
+                            <h3>Checkbox Input</h3>
+                            <code>&lt;input type="checkbox"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Boolean checkbox for on/off selections.</p>
+                            <div class="input-wrapper checkbox-wrapper">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="input-checkbox" name="checkbox">
+                                    <span class="checkmark"></span>
+                                    I agree to the terms
+                                </label>
+                                <button class="submit-btn" onclick="submitInput('checkbox', 'input-checkbox', true)">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-checkbox">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Radio Input -->
+                    <div class="input-card" data-input-type="radio">
+                        <div class="card-header">
+                            <h3>Radio Input</h3>
+                            <code>&lt;input type="radio"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Single selection from multiple options.</p>
+                            <div class="input-wrapper radio-wrapper">
+                                <div class="radio-group">
+                                    <label class="radio-label">
+                                        <input type="radio" name="radio-group" value="option1" id="input-radio">
+                                        <span class="radio-mark"></span>
+                                        Option 1
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="radio-group" value="option2">
+                                        <span class="radio-mark"></span>
+                                        Option 2
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="radio-group" value="option3">
+                                        <span class="radio-mark"></span>
+                                        Option 3
+                                    </label>
+                                </div>
+                                <button class="submit-btn" onclick="submitRadio('radio', 'radio-group')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-radio-group">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Select Input -->
+                    <div class="input-card" data-input-type="select">
+                        <div class="card-header">
+                            <h3>Select Dropdown</h3>
+                            <code>&lt;select&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Dropdown menu for selecting options.</p>
+                            <div class="input-wrapper">
+                                <select id="input-select" name="select">
+                                    <option value="">Choose an option...</option>
+                                    <option value="javascript">JavaScript</option>
+                                    <option value="python">Python</option>
+                                    <option value="java">Java</option>
+                                    <option value="csharp">C#</option>
+                                    <option value="cpp">C++</option>
+                                </select>
+                                <button class="submit-btn" onclick="submitInput('select', 'input-select')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-select">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Datalist Input -->
+                    <div class="input-card" data-input-type="datalist">
+                        <div class="card-header">
+                            <h3>Datalist Input</h3>
+                            <code>&lt;input list="..."&gt; + &lt;datalist&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Text input with autocomplete suggestions.</p>
+                            <div class="input-wrapper">
+                                <input type="text" id="input-datalist" name="datalist" list="browsers" placeholder="Type or select...">
+                                <datalist id="browsers">
+                                    <option value="Chrome">
+                                    <option value="Firefox">
+                                    <option value="Safari">
+                                    <option value="Edge">
+                                    <option value="Opera">
+                                </datalist>
+                                <button class="submit-btn" onclick="submitInput('datalist', 'input-datalist')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-datalist">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- File & Color Input Types Section -->
+            <section class="input-section">
+                <h2 class="section-title">
+                    <span class="section-icon">📁</span>
+                    File & Color Input Types
+                </h2>
+                <div class="input-grid">
+                    
+                    <!-- File Input -->
+                    <div class="input-card" data-input-type="file">
+                        <div class="card-header">
+                            <h3>File Input</h3>
+                            <code>&lt;input type="file"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">File picker for uploading files.</p>
+                            <div class="input-wrapper file-wrapper">
+                                <label class="file-label">
+                                    <input type="file" id="input-file" name="file">
+                                    <span class="file-button">📂 Choose File</span>
+                                    <span class="file-name" id="file-name">No file chosen</span>
+                                </label>
+                                <button class="submit-btn" onclick="submitFile('file', 'input-file')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-file">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Color Input -->
+                    <div class="input-card" data-input-type="color">
+                        <div class="card-header">
+                            <h3>Color Input</h3>
+                            <code>&lt;input type="color"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Color picker for selecting colors.</p>
+                            <div class="input-wrapper color-wrapper">
+                                <input type="color" id="input-color" name="color" value="#6366f1">
+                                <span class="color-value" id="color-value-display">#6366f1</span>
+                                <button class="submit-btn" onclick="submitInput('color', 'input-color')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-color">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Special Input Types Section -->
+            <section class="input-section">
+                <h2 class="section-title">
+                    <span class="section-icon">⭐</span>
+                    Special Input Types
+                </h2>
+                <div class="input-grid">
+                    
+                    <!-- Hidden Input -->
+                    <div class="input-card" data-input-type="hidden">
+                        <div class="card-header">
+                            <h3>Hidden Input</h3>
+                            <code>&lt;input type="hidden"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Invisible input for storing data (usually handled by server).</p>
+                            <div class="input-wrapper">
+                                <input type="hidden" id="input-hidden" name="hidden" value="secret-value-123">
+                                <span class="hidden-info">Hidden value: "secret-value-123"</span>
+                                <button class="submit-btn" onclick="submitInput('hidden', 'input-hidden')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-hidden">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Textarea -->
+                    <div class="input-card" data-input-type="textarea">
+                        <div class="card-header">
+                            <h3>Textarea</h3>
+                            <code>&lt;textarea&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Multi-line text input for longer content.</p>
+                            <div class="input-wrapper">
+                                <textarea id="input-textarea" name="textarea" placeholder="Enter your message here..." rows="4"></textarea>
+                                <button class="submit-btn" onclick="submitInput('textarea', 'input-textarea')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-textarea">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Display Elements Section -->
+            <section class="input-section">
+                <h2 class="section-title">
+                    <span class="section-icon">📊</span>
+                    Display Elements
+                </h2>
+                <div class="input-grid">
+                    
+                    <!-- Meter -->
+                    <div class="input-card" data-input-type="meter">
+                        <div class="card-header">
+                            <h3>Meter Element</h3>
+                            <code>&lt;meter&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Displays a scalar value within a known range.</p>
+                            <div class="input-wrapper meter-wrapper">
+                                <input type="number" id="input-meter-value" min="0" max="100" value="60" placeholder="Enter value (0-100)">
+                                <meter id="meter-display" min="0" max="100" low="30" high="70" optimum="80" value="60"></meter>
+                                <button class="submit-btn" onclick="submitMeter('meter', 'input-meter-value')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-meter-value">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress -->
+                    <div class="input-card" data-input-type="progress">
+                        <div class="card-header">
+                            <h3>Progress Element</h3>
+                            <code>&lt;progress&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Shows the progress of a task.</p>
+                            <div class="input-wrapper progress-wrapper">
+                                <input type="number" id="input-progress-value" min="0" max="100" value="45" placeholder="Enter value (0-100)">
+                                <progress id="progress-display" max="100" value="45"></progress>
+                                <button class="submit-btn" onclick="submitProgress('progress', 'input-progress-value')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-progress-value">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Output -->
+                    <div class="input-card" data-input-type="output">
+                        <div class="card-header">
+                            <h3>Output Element</h3>
+                            <code>&lt;output&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Displays the result of a calculation.</p>
+                            <div class="input-wrapper output-wrapper">
+                                <div class="calc-inputs">
+                                    <input type="number" id="calc-num1" value="10" placeholder="Number 1">
+                                    <span class="calc-operator">+</span>
+                                    <input type="number" id="calc-num2" value="20" placeholder="Number 2">
+                                    <span class="calc-equals">=</span>
+                                    <output id="calc-output">30</output>
+                                </div>
+                                <button class="submit-btn" onclick="submitOutput('output', 'calc-output')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-calc-output">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Button Types Section -->
+            <section class="input-section">
+                <h2 class="section-title">
+                    <span class="section-icon">🔘</span>
+                    Button Types
+                </h2>
+                <div class="input-grid">
+                    
+                    <!-- Button -->
+                    <div class="input-card" data-input-type="button">
+                        <div class="card-header">
+                            <h3>Button Element</h3>
+                            <code>&lt;button&gt; / &lt;input type="button"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Clickable button with custom behavior.</p>
+                            <div class="input-wrapper button-demo-wrapper">
+                                <button type="button" id="demo-button" class="demo-btn" onclick="handleButtonClick()">Click Me!</button>
+                                <span class="click-counter" id="click-counter">Clicks: 0</span>
+                                <button class="submit-btn" onclick="submitButton('button', 'demo-button')">Submit Count</button>
+                            </div>
+                            <div class="result-display" id="result-demo-button">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="input-card" data-input-type="submit">
+                        <div class="card-header">
+                            <h3>Submit Button</h3>
+                            <code>&lt;input type="submit"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Submits form data (typically used inside forms).</p>
+                            <div class="input-wrapper">
+                                <input type="submit" id="demo-submit" class="demo-submit-btn" value="Submit Form" onclick="event.preventDefault(); recordSubmitClick();">
+                                <button class="submit-btn" onclick="submitInput('submit', 'demo-submit')">Record</button>
+                            </div>
+                            <div class="result-display" id="result-demo-submit">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reset Button -->
+                    <div class="input-card" data-input-type="reset">
+                        <div class="card-header">
+                            <h3>Reset Button</h3>
+                            <code>&lt;input type="reset"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Resets form fields to their default values.</p>
+                            <div class="input-wrapper">
+                                <input type="reset" id="demo-reset" class="demo-reset-btn" value="Reset Form" onclick="event.preventDefault(); recordResetClick();">
+                                <button class="submit-btn" onclick="submitInput('reset', 'demo-reset')">Record</button>
+                            </div>
+                            <div class="result-display" id="result-demo-reset">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image Button -->
+                    <div class="input-card" data-input-type="image">
+                        <div class="card-header">
+                            <h3>Image Input</h3>
+                            <code>&lt;input type="image"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Image as a submit button (click coordinates captured).</p>
+                            <div class="input-wrapper image-input-wrapper">
+                                <div class="image-input-container" id="image-input-container">
+                                    <input type="image" id="input-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='50' viewBox='0 0 120 50'%3E%3Crect fill='%236366f1' width='120' height='50' rx='8'/%3E%3Ctext x='60' y='30' text-anchor='middle' fill='white' font-family='sans-serif' font-size='14'%3EClick Me%3C/text%3E%3C/svg%3E" alt="Submit" onclick="event.preventDefault(); recordImageClick(event);">
+                                    <span class="image-coords" id="image-coords">Click coordinates: -</span>
+                                </div>
+                                <button class="submit-btn" onclick="submitImageInput('image', 'input-image')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-image">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Built for Learning HTML Input Types 📚</p>
+            <p class="footer-note">All inputs are fully functional and data is stored in the backend</p>
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

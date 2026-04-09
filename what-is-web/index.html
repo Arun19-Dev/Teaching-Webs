@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What is the Web? | Learn How the Internet Works</title>
+<meta name="description" content="Learn what the World Wide Web is, how it works, and understand its core components like browsers, servers, HTTP, and more.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0e1a;--surface:rgba(255,255,255,0.04);--glass:rgba(255,255,255,0.06);--border:rgba(255,255,255,0.08);--text:#e2e8f0;--text-dim:#94a3b8;--accent:#6366f1;--accent2:#8b5cf6;--accent3:#06b6d4;--gradient:linear-gradient(135deg,#6366f1,#8b5cf6,#06b6d4)}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.7}
+body::before{content:'';position:fixed;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 20%,rgba(99,102,241,0.08),transparent 50%),radial-gradient(circle at 70% 80%,rgba(6,182,212,0.06),transparent 50%);z-index:0;animation:bgShift 20s ease-in-out infinite alternate}
+@keyframes bgShift{to{transform:translate(5%,3%) rotate(2deg)}}
+.container{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+/* NAV */
+nav{position:fixed;top:0;width:100%;padding:18px 0;z-index:100;backdrop-filter:blur(20px);background:rgba(10,14,26,0.7);border-bottom:1px solid var(--border);transition:all .3s}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1.4rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-link{color:var(--text-dim);text-decoration:none;font-weight:500;font-size:.9rem;padding:8px 20px;border-radius:10px;border:1px solid var(--border);transition:all .3s}
+.nav-link:hover{background:var(--glass);color:#fff;border-color:var(--accent)}
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:80px;text-align:center}
+.hero-content{width:100%}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:50px;background:var(--glass);border:1px solid var(--border);font-size:.85rem;color:var(--accent3);margin-bottom:24px;animation:fadeUp .8s ease}
+.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;line-height:1.1;margin-bottom:20px;animation:fadeUp 1s ease}
+.hero h1 span{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1.15rem;color:var(--text-dim);max-width:650px;margin:0 auto 40px;animation:fadeUp 1.2s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero-visual{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:40px;animation:fadeUp 1.4s ease}
+.hero-icon-card{width:100px;height:100px;border-radius:20px;background:var(--glass);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:.75rem;color:var(--text-dim);transition:all .4s;cursor:default}
+.hero-icon-card i{font-size:1.8rem}
+.hero-icon-card:nth-child(1) i{color:#6366f1}
+.hero-icon-card:nth-child(2) i{color:#06b6d4}
+.hero-icon-card:nth-child(3) i{color:#f59e0b}
+.hero-icon-card:nth-child(4) i{color:#10b981}
+.hero-icon-card:nth-child(5) i{color:#ef4444}
+.hero-icon-card:hover{transform:translateY(-8px);background:rgba(255,255,255,0.1);border-color:var(--accent)}
+/* SECTIONS */
+section{padding:100px 0}
+.section-label{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:50px;background:var(--glass);border:1px solid var(--border);font-size:.8rem;color:var(--accent3);margin-bottom:16px;text-transform:uppercase;letter-spacing:1px}
+.section-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin-bottom:16px}
+.section-title span{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.section-desc{color:var(--text-dim);font-size:1.05rem;max-width:700px;margin-bottom:50px}
+/* CARDS GRID */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.card{background:var(--glass);border:1px solid var(--border);border-radius:20px;padding:36px 30px;transition:all .4s;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gradient);opacity:0;transition:opacity .4s}
+.card:hover{transform:translateY(-6px);background:rgba(255,255,255,0.08);border-color:rgba(99,102,241,0.3)}
+.card:hover::before{opacity:1}
+.card-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:20px}
+.card h3{font-size:1.2rem;font-weight:700;margin-bottom:10px}
+.card p{color:var(--text-dim);font-size:.95rem}
+.icon-purple{background:rgba(99,102,241,0.15);color:#818cf8}
+.icon-cyan{background:rgba(6,182,212,0.15);color:#22d3ee}
+.icon-amber{background:rgba(245,158,11,0.15);color:#fbbf24}
+.icon-green{background:rgba(16,185,129,0.15);color:#34d399}
+.icon-rose{background:rgba(244,63,94,0.15);color:#fb7185}
+.icon-blue{background:rgba(59,130,246,0.15);color:#60a5fa}
+/* FLOW DIAGRAM */
+.flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px;margin:50px 0;padding:40px;background:var(--glass);border:1px solid var(--border);border-radius:24px}
+.flow-step{text-align:center;padding:24px 20px;min-width:140px;border-radius:16px;background:rgba(255,255,255,0.04);border:1px solid var(--border);transition:all .3s}
+.flow-step:hover{background:rgba(99,102,241,0.1);border-color:var(--accent)}
+.flow-step i{font-size:2rem;margin-bottom:10px;display:block}
+.flow-step .label{font-weight:600;font-size:.9rem}
+.flow-step .sub{font-size:.75rem;color:var(--text-dim);margin-top:4px}
+.flow-arrow{font-size:1.5rem;color:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+/* TIMELINE */
+.timeline{position:relative;padding-left:40px;margin-top:50px}
+.timeline::before{content:'';position:absolute;left:14px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),var(--accent3))}
+.timeline-item{position:relative;margin-bottom:40px}
+.timeline-item::before{content:'';position:absolute;left:-32px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);z-index:1}
+.timeline-item h3{font-size:1.15rem;font-weight:700;margin-bottom:6px}
+.timeline-item p{color:var(--text-dim);font-size:.95rem}
+/* TECH TABLE */
+.tech-table{width:100%;border-collapse:separate;border-spacing:0;margin-top:40px;border-radius:16px;overflow:hidden;border:1px solid var(--border)}
+.tech-table th{background:rgba(99,102,241,0.15);text-align:left;padding:16px 24px;font-weight:600;font-size:.9rem;color:var(--accent3)}
+.tech-table td{padding:16px 24px;border-top:1px solid var(--border);font-size:.9rem}
+.tech-table tr:hover td{background:rgba(255,255,255,0.03)}
+.tech-table td:first-child{font-weight:600;color:#c4b5fd}
+/* CODE BLOCK */
+.code-block{background:rgba(0,0,0,0.4);border:1px solid var(--border);border-radius:16px;padding:24px 28px;font-family:'Courier New',monospace;font-size:.85rem;overflow-x:auto;margin:30px 0;position:relative}
+.code-block .tag{color:#f472b6}.code-block .attr{color:#fbbf24}.code-block .val{color:#34d399}.code-block .cmt{color:#64748b}
+.code-block-label{position:absolute;top:12px;right:16px;font-size:.7rem;background:var(--glass);padding:4px 12px;border-radius:8px;color:var(--text-dim);font-family:'Inter',sans-serif}
+/* FOOTER */
+footer{padding:60px 0 40px;border-top:1px solid var(--border);text-align:center}
+footer p{color:var(--text-dim);font-size:.85rem}
+footer .heart{color:#ef4444;animation:heartbeat 1.5s infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+/* SCROLL ANIM */
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+/* RESPONSIVE */
+@media(max-width:768px){
+.flow{flex-direction:column}
+.flow-arrow{transform:rotate(90deg)}
+.cards-grid{grid-template-columns:1fr}
+.timeline{padding-left:30px}
+section{padding:60px 0}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="container">
+<div class="logo"><i class="fas fa-globe"></i> WebLearn</div>
+<a href="../what-is-api/index.html" class="nav-link">Learn APIs →</a>
+</div></nav>
+
+<section class="hero"><div class="container"><div class="hero-content">
+<div class="badge"><i class="fas fa-graduation-cap"></i> Beginner Friendly Guide</div>
+<h1>What is the <span>World Wide Web</span>?</h1>
+<p>Understand how the web connects billions of people, powers websites, and delivers information across the globe in milliseconds.</p>
+<div class="hero-visual">
+<div class="hero-icon-card"><i class="fas fa-laptop"></i>Client</div>
+<div class="hero-icon-card"><i class="fas fa-network-wired"></i>Network</div>
+<div class="hero-icon-card"><i class="fas fa-server"></i>Server</div>
+<div class="hero-icon-card"><i class="fas fa-database"></i>Database</div>
+<div class="hero-icon-card"><i class="fas fa-shield-halved"></i>Security</div>
+</div>
+</div></div></section>
+
+<!-- DEFINITION -->
+<section><div class="container reveal">
+<div class="section-label"><i class="fas fa-book"></i> Definition</div>
+<h2 class="section-title">What Exactly <span>Is the Web?</span></h2>
+<div class="section-desc">The World Wide Web (WWW) is a system of interlinked documents and resources accessed via the Internet using web browsers. It was invented by Tim Berners-Lee in 1989.</div>
+<div class="cards-grid">
+<div class="card"><div class="card-icon icon-purple"><i class="fas fa-globe"></i></div><h3>The Internet ≠ The Web</h3><p>The Internet is the global network of computers. The Web is a service that runs on top of the Internet, using it to deliver web pages.</p></div>
+<div class="card"><div class="card-icon icon-cyan"><i class="fas fa-link"></i></div><h3>Hyperlinks Connect Everything</h3><p>Web pages are connected through hyperlinks — clickable references that let you navigate from one page to another instantly.</p></div>
+<div class="card"><div class="card-icon icon-amber"><i class="fas fa-code"></i></div><h3>Built with Open Standards</h3><p>The web uses open standards like HTML, CSS, and JavaScript — meaning anyone can create and publish web content freely.</p></div>
+</div>
+</div></section>
+
+<!-- HOW IT WORKS -->
+<section><div class="container reveal">
+<div class="section-label"><i class="fas fa-gears"></i> How It Works</div>
+<h2 class="section-title">How Does the <span>Web Work?</span></h2>
+<div class="section-desc">When you type a URL and press Enter, a fascinating chain of events happens in milliseconds.</div>
+<div class="flow">
+<div class="flow-step"><i class="fas fa-keyboard" style="color:#818cf8"></i><div class="label">You Type URL</div><div class="sub">www.example.com</div></div>
+<div class="flow-arrow"><i class="fas fa-arrow-right"></i></div>
+<div class="flow-step"><i class="fas fa-satellite-dish" style="color:#22d3ee"></i><div class="label">DNS Lookup</div><div class="sub">Finds IP Address</div></div>
+<div class="flow-arrow"><i class="fas fa-arrow-right"></i></div>
+<div class="flow-step"><i class="fas fa-server" style="color:#fbbf24"></i><div class="label">Server Responds</div><div class="sub">Sends HTML/CSS/JS</div></div>
+<div class="flow-arrow"><i class="fas fa-arrow-right"></i></div>
+<div class="flow-step"><i class="fas fa-desktop" style="color:#34d399"></i><div class="label">Browser Renders</div><div class="sub">Shows the Page</div></div>
+</div>
+</div></section>
+
+<!-- CORE TECHNOLOGIES -->
+<section><div class="container reveal">
+<div class="section-label"><i class="fas fa-layer-group"></i> Technologies</div>
+<h2 class="section-title">Core <span>Web Technologies</span></h2>
+<div class="section-desc">Three pillars form the foundation of every web page you've ever seen.</div>
+<div class="cards-grid">
+<div class="card"><div class="card-icon icon-rose"><i class="fab fa-html5"></i></div><h3>HTML — Structure</h3><p>HyperText Markup Language defines the structure and content of web pages using elements like headings, paragraphs, images, and links.</p></div>
+<div class="card"><div class="card-icon icon-blue"><i class="fab fa-css3-alt"></i></div><h3>CSS — Style</h3><p>Cascading Style Sheets control how web pages look — colors, fonts, layouts, animations, and responsive designs.</p></div>
+<div class="card"><div class="card-icon icon-amber"><i class="fab fa-js"></i></div><h3>JavaScript — Behavior</h3><p>JavaScript adds interactivity — handling clicks, validating forms, fetching data, and creating dynamic user experiences.</p></div>
+</div>
+<div class="code-block">
+<div class="code-block-label">HTML Example</div>
+<span class="cmt">&lt;!-- A simple web page --&gt;</span><br>
+<span class="tag">&lt;html&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;head&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;title&gt;</span>My First Page<span class="tag">&lt;/title&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;/head&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;body&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;h1&gt;</span>Hello, World!<span class="tag">&lt;/h1&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;p&gt;</span>This is my first web page.<span class="tag">&lt;/p&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;/body&gt;</span><br>
+<span class="tag">&lt;/html&gt;</span>
+</div>
+</div></section>
+
+<!-- KEY CONCEPTS -->
+<section><div class="container reveal">
+<div class="section-label"><i class="fas fa-lightbulb"></i> Key Concepts</div>
+<h2 class="section-title">Important <span>Web Concepts</span></h2>
+<table class="tech-table">
+<tr><th>Concept</th><th>Description</th><th>Example</th></tr>
+<tr><td>URL</td><td>Uniform Resource Locator — the address of a web resource</td><td>https://www.google.com</td></tr>
+<tr><td>HTTP/HTTPS</td><td>Protocol used to transfer web pages between client and server</td><td>HTTPS = HTTP + encryption</td></tr>
+<tr><td>DNS</td><td>Domain Name System — translates domain names to IP addresses</td><td>google.com → 142.250.x.x</td></tr>
+<tr><td>Browser</td><td>Software that renders and displays web pages</td><td>Chrome, Firefox, Safari</td></tr>
+<tr><td>Server</td><td>A computer that stores and serves web pages</td><td>Apache, Nginx, Node.js</td></tr>
+<tr><td>Domain</td><td>Human-readable name for a website</td><td>wikipedia.org</td></tr>
+</table>
+</div></section>
+
+<!-- HISTORY -->
+<section><div class="container reveal">
+<div class="section-label"><i class="fas fa-clock-rotate-left"></i> History</div>
+<h2 class="section-title">Evolution of the <span>Web</span></h2>
+<div class="timeline">
+<div class="timeline-item"><h3>1989 — Web Invented</h3><p>Tim Berners-Lee proposed a system of hyperlinked documents at CERN, laying the foundation for the World Wide Web.</p></div>
+<div class="timeline-item"><h3>1993 — First Browser (Mosaic)</h3><p>Mosaic made the web accessible with a graphical interface, sparking rapid growth in web usage.</p></div>
+<div class="timeline-item"><h3>2000s — Web 2.0</h3><p>Interactive websites emerged — social media, blogs, and user-generated content transformed the web into a social platform.</p></div>
+<div class="timeline-item"><h3>2010s — Mobile Web</h3><p>Responsive design and mobile-first approaches made the web accessible on smartphones and tablets.</p></div>
+<div class="timeline-item"><h3>2020s — Web 3.0 & AI</h3><p>The modern web features AI-powered experiences, decentralized apps, and immersive technologies like WebXR.</p></div>
+</div>
+</div></section>
+
+<footer><div class="container">
+<p>Made with <span class="heart">❤</span> for students learning web development</p>
+</div></footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }});
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

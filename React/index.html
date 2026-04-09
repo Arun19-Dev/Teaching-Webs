@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn React fundamentals — what React is, how it works, and how to build with React components. Interactive educational guide for beginners.">
+    <title>Learn React &amp; React Components — Interactive Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Animated Background Particles -->
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">
+            <i class="fa-brands fa-react nav-logo"></i>
+            <span>Learn React</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#hero" class="nav-link active" data-section="hero">Home</a></li>
+            <li><a href="#what-is-react" class="nav-link" data-section="what-is-react">What is React?</a></li>
+            <li><a href="#why-react" class="nav-link" data-section="why-react">Why React?</a></li>
+            <li><a href="#how-it-works" class="nav-link" data-section="how-it-works">How It Works</a></li>
+            <li><a href="#components" class="nav-link" data-section="components">Components</a></li>
+            <li><a href="#jsx" class="nav-link" data-section="jsx">JSX</a></li>
+            <li><a href="#props-state" class="nav-link" data-section="props-state">Props &amp; State</a></li>
+            <li><a href="#lifecycle" class="nav-link" data-section="lifecycle">Lifecycle</a></li>
+            <li><a href="#quiz" class="nav-link" data-section="quiz">Quiz</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fa-brands fa-react"></i> Open Source Library by Meta
+            </div>
+            <h1 class="hero-title">
+                Master <span class="gradient-text">React</span> &amp;
+                <span class="gradient-text">Components</span>
+            </h1>
+            <p class="hero-subtitle">
+                The complete interactive guide to understanding React — from the basics of what it is, 
+                to building reusable UI components that power modern web applications.
+            </p>
+            <div class="hero-actions">
+                <a href="#what-is-react" class="btn btn-primary" id="startLearningBtn">
+                    <i class="fa-solid fa-rocket"></i> Start Learning
+                </a>
+                <a href="#components" class="btn btn-secondary" id="jumpToComponentsBtn">
+                    <i class="fa-solid fa-cubes"></i> Jump to Components
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" data-target="9">0</span>
+                    <span class="stat-label">Topics</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-target="15">0</span>
+                    <span class="stat-label">Code Examples</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-target="10">0</span>
+                    <span class="stat-label">Quiz Questions</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-card card-1">
+                <i class="fa-brands fa-react"></i>
+                <span>React</span>
+            </div>
+            <div class="floating-card card-2">
+                <i class="fa-solid fa-cubes"></i>
+                <span>Components</span>
+            </div>
+            <div class="floating-card card-3">
+                <i class="fa-solid fa-code"></i>
+                <span>JSX</span>
+            </div>
+            <div class="floating-card card-4">
+                <i class="fa-solid fa-arrows-rotate"></i>
+                <span>State</span>
+            </div>
+            <div class="floating-card card-5">
+                <i class="fa-solid fa-puzzle-piece"></i>
+                <span>Props</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: What is React? -->
+    <section class="content-section" id="what-is-react">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-number">01</span>
+                <h2 class="section-title">What is <span class="gradient-text">React</span>?</h2>
+                <p class="section-subtitle">Understanding the library that changed front-end development forever.</p>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card glass-card reveal-card">
+                    <div class="info-icon"><i class="fa-solid fa-book-open"></i></div>
+                    <h3>Definition</h3>
+                    <p>React is an <strong>open-source JavaScript library</strong> for building user interfaces. Created by <strong>Meta (Facebook)</strong> in 2013, it lets developers build fast, interactive web apps using reusable pieces of code called <strong>components</strong>.</p>
+                </div>
+                <div class="info-card glass-card reveal-card">
+                    <div class="info-icon"><i class="fa-solid fa-bullseye"></i></div>
+                    <h3>Purpose</h3>
+                    <p>React focuses on the <strong>view layer</strong> (what users see). It makes it easy to create <strong>dynamic, data-driven UIs</strong> that update efficiently without reloading the entire page.</p>
+                </div>
+                <div class="info-card glass-card reveal-card">
+                    <div class="info-icon"><i class="fa-solid fa-users"></i></div>
+                    <h3>Who Uses It?</h3>
+                    <p>Used by <strong>millions of developers</strong> worldwide. Companies like <strong>Facebook, Instagram, Netflix, Airbnb, Uber,</strong> and <strong>Twitter</strong> all use React in production.</p>
+                </div>
+            </div>
+
+            <div class="analogy-box glass-card reveal-card">
+                <div class="analogy-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                <div class="analogy-content">
+                    <h3>Think of it like LEGO blocks 🧱</h3>
+                    <p>Imagine building a house with LEGO. Each LEGO block is a <strong>component</strong> — a button, a header, a card. You build small pieces, then snap them together to create the full application. If one block breaks, you replace just that block — not the whole house!</p>
+                </div>
+            </div>
+
+            <!-- <div class="timeline reveal-card">
+                <h3 class="timeline-title"><i class="fa-solid fa-clock-rotate-left"></i> React Timeline</h3>
+                <div class="timeline-track">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2011</div>
+                        <div class="timeline-desc">Jordan Walke creates FaxJS, React's prototype at Facebook</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2013</div>
+                        <div class="timeline-desc">React is open-sourced at JSConf US</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2015</div>
+                        <div class="timeline-desc">React Native released for mobile app development</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2016</div>
+                        <div class="timeline-desc">React 15 — improved performance &amp; developer tools</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2019</div>
+                        <div class="timeline-desc">React Hooks introduced (useState, useEffect) — game changer!</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2022</div>
+                        <div class="timeline-desc">React 18 — Concurrent rendering &amp; automatic batching</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">Today</div>
+                        <div class="timeline-desc">React remains the #1 most-used UI library worldwide</div>
+                    </div>
+                </div>
+            </div> -->
+        </div>
+    </section>
+
+    <!-- Section: Why React? -->
+    <section class="content-section alt-bg" id="why-react">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-number">02</span>
+                <h2 class="section-title">Why Choose <span class="gradient-text">React</span>?</h2>
+                <p class="section-subtitle">The key advantages that make React the go-to choice for modern UIs.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card glass-card reveal-card" id="feature-vdom">
+                    <div class="feature-number">01</div>
+                    <div class="feature-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                    <h3>Virtual DOM</h3>
+                    <p>React uses a <strong>Virtual DOM</strong> — a lightweight copy of the real DOM. When data changes, React compares the virtual DOM with the real one and updates only what changed. This makes updates <strong>blazing fast</strong>.</p>
+                </div>
+                <div class="feature-card glass-card reveal-card" id="feature-components">
+                    <div class="feature-number">02</div>
+                    <div class="feature-icon"><i class="fa-solid fa-cubes"></i></div>
+                    <h3>Component-Based</h3>
+                    <p>Build encapsulated components that manage their own state, then compose them to build complex UIs. Components are <strong>reusable</strong> — write once, use everywhere.</p>
+                </div>
+                <div class="feature-card glass-card reveal-card" id="feature-declarative">
+                    <div class="feature-number">03</div>
+                    <div class="feature-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <h3>Declarative</h3>
+                    <p>You describe <strong>what</strong> the UI should look like, not <strong>how</strong> to create it. React handles the rest. This makes code more predictable and easier to debug.</p>
+                </div>
+                <div class="feature-card glass-card reveal-card" id="feature-oneway">
+                    <div class="feature-number">04</div>
+                    <div class="feature-icon"><i class="fa-solid fa-arrow-right"></i></div>
+                    <h3>One-Way Data Flow</h3>
+                    <p>Data flows in <strong>one direction</strong> — from parent to child. This makes it easier to track how data changes and debug your application.</p>
+                </div>
+                <div class="feature-card glass-card reveal-card" id="feature-ecosystem">
+                    <div class="feature-number">05</div>
+                    <div class="feature-icon"><i class="fa-solid fa-globe"></i></div>
+                    <h3>Rich Ecosystem</h3>
+                    <p>React has a massive ecosystem — React Router for navigation, Redux for state management, Next.js for server-side rendering, and <strong>thousands</strong> of community packages.</p>
+                </div>
+                <div class="feature-card glass-card reveal-card" id="feature-community">
+                    <div class="feature-number">06</div>
+                    <div class="feature-icon"><i class="fa-solid fa-people-group"></i></div>
+                    <h3>Huge Community</h3>
+                    <p>With millions of developers, extensive documentation, and countless tutorials, you'll <strong>never be stuck</strong>. Stack Overflow has 400K+ React questions answered.</p>
+                </div>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="comparison-table reveal-card">
+                <h3><i class="fa-solid fa-scale-balanced"></i> React vs Traditional JavaScript</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Traditional JS</th>
+                                <th>React</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>DOM Manipulation</td>
+                                <td><span class="tag tag-old">Manual — document.getElementById</span></td>
+                                <td><span class="tag tag-new">Automatic via Virtual DOM</span></td>
+                            </tr>
+                            <tr>
+                                <td>Code Reuse</td>
+                                <td><span class="tag tag-old">Copy-paste functions</span></td>
+                                <td><span class="tag tag-new">Reusable Components</span></td>
+                            </tr>
+                            <tr>
+                                <td>UI Updates</td>
+                                <td><span class="tag tag-old">Full page reload or manual updates</span></td>
+                                <td><span class="tag tag-new">Only changed parts re-render</span></td>
+                            </tr>
+                            <tr>
+                                <td>State Management</td>
+                                <td><span class="tag tag-old">Global variables</span></td>
+                                <td><span class="tag tag-new">Built-in state &amp; hooks</span></td>
+                            </tr>
+                            <tr>
+                                <td>Data Flow</td>
+                                <td><span class="tag tag-old">Hard to track</span></td>
+                                <td><span class="tag tag-new">Unidirectional — easy to debug</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: How React Works -->
+    <section class="content-section" id="how-it-works">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-number">03</span>
+                <h2 class="section-title">How React <span class="gradient-text">Works</span></h2>
+                <p class="section-subtitle">Understanding the engine under the hood.</p>
+            </div>
+
+            <div class="process-flow reveal-card">
+                <div class="process-step">
+                    <div class="step-icon"><i class="fa-solid fa-pen-to-square"></i></div>
+                    <div class="step-content">
+                        <h4>1. Write JSX</h4>
+                        <p>You write your UI in JSX — HTML-like syntax inside JavaScript.</p>
+                    </div>
+                </div>
+                <div class="process-arrow"><i class="fa-solid fa-chevron-down"></i></div>
+                <div class="process-step">
+                    <div class="step-icon"><i class="fa-solid fa-tree"></i></div>
+                    <div class="step-content">
+                        <h4>2. Virtual DOM Created</h4>
+                        <p>React creates a Virtual DOM tree — a lightweight mirror of the real DOM.</p>
+                    </div>
+                </div>
+                <div class="process-arrow"><i class="fa-solid fa-chevron-down"></i></div>
+                <div class="process-step">
+                    <div class="step-icon"><i class="fa-solid fa-code-compare"></i></div>
+                    <div class="step-content">
+                        <h4>3. Diffing Algorithm</h4>
+                        <p>When state changes, React compares the new Virtual DOM with the old one (called <strong>reconciliation</strong>).</p>
+                    </div>
+                </div>
+                <div class="process-arrow"><i class="fa-solid fa-chevron-down"></i></div>
+                <div class="process-step">
+                    <div class="step-icon"><i class="fa-solid fa-paintbrush"></i></div>
+                    <div class="step-content">
+                        <h4>4. Minimal Updates</h4>
+                        <p>React patches only the changed nodes in the real DOM. No full-page reloads!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Virtual DOM Visual -->
+            <div class="vdom-visual glass-card reveal-card">
+                <h3><i class="fa-solid fa-diagram-project"></i> Virtual DOM in Action</h3>
+                <div class="vdom-demo">
+                    <div class="vdom-side">
+                        <h4>Virtual DOM (Before)</h4>
+                        <div class="dom-tree" id="vdomBefore">
+                            <div class="dom-node root">App</div>
+                            <div class="dom-children">
+                                <div class="dom-node">Header</div>
+                                <div class="dom-node highlight-old">Counter: <span id="counterOld">0</span></div>
+                                <div class="dom-node">Footer</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="vdom-arrow">
+                        <i class="fa-solid fa-right-left"></i>
+                        <span>DIFF</span>
+                    </div>
+                    <div class="vdom-side">
+                        <h4>Virtual DOM (After)</h4>
+                        <div class="dom-tree" id="vdomAfter">
+                            <div class="dom-node root">App</div>
+                            <div class="dom-children">
+                                <div class="dom-node">Header</div>
+                                <div class="dom-node highlight-new">Counter: <span id="counterNew">1</span></div>
+                                <div class="dom-node">Footer</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="vdom-caption"><i class="fa-solid fa-arrow-up"></i> Only the <strong>Counter</strong> node re-renders — Header &amp; Footer stay untouched!</p>
+                <button class="btn btn-primary btn-small" id="vdomDemoBtn">
+                    <i class="fa-solid fa-play"></i> Simulate State Change
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: React Components -->
+    <section class="content-section alt-bg" id="components">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-number">04</span>
+                <h2 class="section-title">React <span class="gradient-text">Components</span></h2>
+                <p class="section-subtitle">The building blocks of every React application.</p>
+            </div>
+
+            <div class="component-intro glass-card reveal-card">
+                <div class="component-intro-text">
+                    <h3><i class="fa-solid fa-puzzle-piece"></i> What is a Component?</h3>
+                    <p>A component is an <strong>independent, reusable piece of UI</strong>. Think of it like a custom HTML element that you define yourself. Each component can have its own:</p>
+                    <ul class="styled-list">
+                        <li><i class="fa-solid fa-check"></i> <strong>Structure</strong> — the HTML (via JSX)</li>
+                        <li><i class="fa-solid fa-check"></i> <strong>Style</strong> — its own CSS</li>
+                        <li><i class="fa-solid fa-check"></i> <strong>Logic</strong> — its own JavaScript behavior</li>
+                        <li><i class="fa-solid fa-check"></i> <strong>Data</strong> — props &amp; state</li>
+                    </ul>
+                </div>
+                <div class="component-visual">
+                    <div class="comp-diagram">
+                        <div class="comp-box comp-app">
+                            <span>&lt;App /&gt;</span>
+                            <div class="comp-children">
+                                <div class="comp-box comp-header">
+                                    <span>&lt;Header /&gt;</span>
+                                </div>
+                                <div class="comp-box comp-main">
+                                    <span>&lt;Main /&gt;</span>
+                                    <div class="comp-children">
+                                        <div class="comp-box comp-card">&lt;Card /&gt;</div>
+                                        <div class="comp-box comp-card">&lt;Card /&gt;</div>
+                                    </div>
+                                </div>
+                                <div class="comp-box comp-footer">
+                                    <span>&lt;Footer /&gt;</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two types of components -->
+            <div class="component-types">
+                <div class="type-card glass-card reveal-card" id="functional-component">
+                    <!-- <div class="type-badge recommended">✨ Recommended</div> -->
+                    <h3><i class="fa-solid fa-bolt"></i> Functional Components</h3>
+                    <p>Simple JavaScript functions that return JSX. With <strong>Hooks</strong>, they can do everything .</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">JSX</span>
+                            <span class="code-file">Greeting.jsx</span>
+                        </div>
+                        <pre><code><span class="kw">function</span> <span class="fn">Greeting</span>(<span class="param">props</span>) {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div <span class="attr">className</span>=<span class="str">"greeting"</span>&gt;</span>
+      <span class="tag">&lt;h2&gt;</span>Hello, <span class="expr">{props.name}</span>!<span class="tag">&lt;/h2&gt;</span>
+      <span class="tag">&lt;p&gt;</span>Welcome to React.<span class="tag">&lt;/p&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}
+
+<span class="comment">// Usage</span>
+<span class="tag">&lt;Greeting <span class="attr">name</span>=<span class="str">"Alice"</span> /&gt;</span></code></pre>
+                    </div>
+                </div>
+                <!-- <div class="type-card glass-card reveal-card" id="class-component">
+                    <div class="type-badge legacy">📦 Legacy</div>
+                    <h3><i class="fa-solid fa-box"></i> Class Components</h3>
+                    <p>ES6 classes that extend <code>React.Component</code>. They have a <code>render()</code> method and lifecycle methods. Still supported but less common in new code.</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">JSX</span>
+                            <span class="code-file">Greeting.jsx</span>
+                        </div>
+                        <pre><code><span class="kw">class</span> <span class="fn">Greeting</span> <span class="kw">extends</span> React.Component {
+  <span class="fn">render</span>() {
+    <span class="kw">return</span> (
+      <span class="tag">&lt;div <span class="attr">className</span>=<span class="str">"greeting"</span>&gt;</span>
+        <span class="tag">&lt;h2&gt;</span>Hello, <span class="expr">{this.props.name}</span>!<span class="tag">&lt;/h2&gt;</span>
+        <span class="tag">&lt;p&gt;</span>Welcome to React.<span class="tag">&lt;/p&gt;</span>
+      <span class="tag">&lt;/div&gt;</span>
+    );
+  }
+}
+
+<span class="comment">// Usage</span>
+<span class="tag">&lt;Greeting <span class="attr">name</span>=<span class="str">"Alice"</span> /&gt;</span></code></pre>
+                    </div>
+                </div> -->
+            </div>
+
+            <!-- Real-world component examples -->
+            <div class="real-world-examples reveal-card">
+                <h3><i class="fa-solid fa-shapes"></i> Real-World Component Examples</h3>
+                <p>Here's how a typical web page is broken into React components:</p>
+                <div class="page-decomposition">
+                    <div class="decomp-preview">
+                        <div class="mock-page">
+                            <div class="mock-navbar" data-comp="Navbar">
+                                <span class="mock-logo">🚀 MyApp</span>
+                                <span class="mock-links">Home &nbsp; About &nbsp; Contact</span>
+                            </div>
+                            <div class="mock-hero" data-comp="HeroBanner">
+                                <h4>Welcome to MyApp</h4>
+                                <p>Build amazing things</p>
+                            </div>
+                            <div class="mock-cards-row">
+                                <div class="mock-card" data-comp="Card">
+                                    <div class="mock-card-img"></div>
+                                    <span>Feature 1</span>
+                                </div>
+                                <div class="mock-card" data-comp="Card">
+                                    <div class="mock-card-img"></div>
+                                    <span>Feature 2</span>
+                                </div>
+                                <div class="mock-card" data-comp="Card">
+                                    <div class="mock-card-img"></div>
+                                    <span>Feature 3</span>
+                                </div>
+                            </div>
+                            <div class="mock-footer" data-comp="Footer">
+                                © 2026 MyApp
+                            </div>
+                        </div>
+                    </div>
+                    <div class="decomp-tree">
+                        <div class="tree-node tree-root">&lt;App /&gt;</div>
+                        <div class="tree-branch">
+                            <div class="tree-node tree-comp1">&lt;Navbar /&gt;</div>
+                            <div class="tree-node tree-comp2">&lt;HeroBanner /&gt;</div>
+                            <div class="tree-node tree-comp3">&lt;CardList /&gt;
+                                <div class="tree-branch-inner">
+                                    <div class="tree-node tree-comp4">&lt;Card /&gt;</div>
+                                    <div class="tree-node tree-comp4">&lt;Card /&gt;</div>
+                                    <div class="tree-node tree-comp4">&lt;Card /&gt;</div>
+                                </div>
+                            </div>
+                            <div class="tree-node tree-comp5">&lt;Footer /&gt;</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: JSX -->
+    <section class="content-section" id="jsx">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-number">05</span>
+                <h2 class="section-title">Understanding <span class="gradient-text">JSX</span></h2>
+                <p class="section-subtitle">The syntax that makes React code beautiful and intuitive.</p>
+            </div>
+
+            <div class="jsx-intro glass-card reveal-card">
+                <h3><i class="fa-solid fa-code"></i> What is JSX?</h3>
+                <p><strong>JSX (JavaScript XML)</strong> is a syntax extension that lets you write HTML-like code inside JavaScript. It looks like HTML but has the full power of JavaScript. Behind the scenes, JSX gets compiled to regular JavaScript function calls.</p>
+            </div>
+
+            <div class="jsx-rules reveal-card">
+                <h3><i class="fa-solid fa-list-check"></i> JSX Rules to Remember</h3>
+                <div class="rules-grid">
+                    <div class="rule-card glass-card">
+                        <div class="rule-num">1</div>
+                        <h4>Return a Single Root</h4>
+                        <p>Every component must return <strong>one root element</strong>. Wrap siblings in a <code>&lt;div&gt;</code> or <code>&lt;&gt;...&lt;/&gt;</code> (Fragment).</p>
+                        <div class="code-block code-small">
+                            <pre><code><span class="comment">// ✅ Correct</span>
+<span class="kw">return</span> (
+  <span class="tag">&lt;&gt;</span>
+    <span class="tag">&lt;h1&gt;</span>Title<span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;p&gt;</span>Content<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/&gt;</span>
+);</code></pre>
+                        </div>
+                    </div>
+                    <div class="rule-card glass-card">
+                        <div class="rule-num">2</div>
+                        <h4>Use className</h4>
+                        <p>HTML's <code>class</code> becomes <code>className</code> in JSX because <code>class</code> is a reserved word in JavaScript.</p>
+                        <div class="code-block code-small">
+                            <pre><code><span class="comment">// ✅ JSX</span>
+<span class="tag">&lt;div <span class="attr">className</span>=<span class="str">"card"</span>&gt;</span>
+
+<span class="comment">// ❌ HTML (won't work)</span>
+<span class="tag">&lt;div <span class="attr">class</span>=<span class="str">"card"</span>&gt;</span></code></pre>
+                        </div>
+                    </div>
+                    <div class="rule-card glass-card">
+                        <div class="rule-num">3</div>
+                        <h4>JavaScript in Curly Braces</h4>
+                        <p>Embed any JavaScript expression inside <code>{}</code> curly braces within JSX.</p>
+                        <div class="code-block code-small">
+                            <pre><code><span class="kw">const</span> name = <span class="str">"React"</span>;
+<span class="kw">return</span> <span class="tag">&lt;h1&gt;</span>Hello <span class="expr">{name}</span>!<span class="tag">&lt;/h1&gt;</span>;
+
+<span class="comment">// Also works with expressions</span>
+<span class="tag">&lt;p&gt;</span><span class="expr">{2 + 2}</span><span class="tag">&lt;/p&gt;</span>  <span class="comment">// → 4</span></code></pre>
+                        </div>
+                    </div>
+                    <div class="rule-card glass-card">
+                        <div class="rule-num">4</div>
+                        <h4>Close All Tags</h4>
+                        <p>Every tag must be closed. Self-closing tags need a forward slash: <code>&lt;img /&gt;</code>, <code>&lt;br /&gt;</code>, <code>&lt;input /&gt;</code>.</p>
+                        <div class="code-block code-small">
+                            <pre><code><span class="comment">// ✅ Correct</span>
+<span class="tag">&lt;img <span class="attr">src</span>=<span class="str">"logo.png"</span> /&gt;</span>
+<span class="tag">&lt;input <span class="attr">type</span>=<span class="str">"text"</span> /&gt;</span>
+
+<span class="comment">// ❌ Will cause an error</span>
+<span class="tag">&lt;img <span class="attr">src</span>=<span class="str">"logo.png"</span>&gt;</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="jsx-transform glass-card reveal-card">
+                <h3><i class="fa-solid fa-arrows-rotate"></i> JSX → JavaScript Transformation</h3>
+                <p>JSX is just <strong>syntactic sugar</strong>. Babel compiles it into <code>React.createElement()</code> calls:</p>
+                <div class="transform-demo">
+                    <div class="transform-side">
+                        <h4>✍️ You Write (JSX)</h4>
+                        <div class="code-block">
+                            <pre><code><span class="tag">&lt;h1 <span class="attr">className</span>=<span class="str">"title"</span>&gt;</span>
+  Hello, <span class="expr">{name}</span>!
+<span class="tag">&lt;/h1&gt;</span></code></pre>
+                        </div>
+                    </div>
+                    <div class="transform-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                    <div class="transform-side">
+                        <h4>⚙️ Browser Sees (JS)</h4>
+                        <div class="code-block">
+                            <pre><code>React.<span class="fn">createElement</span>(
+  <span class="str">"h1"</span>,
+  { <span class="attr">className</span>: <span class="str">"title"</span> },
+  <span class="str">"Hello, "</span>, name, <span class="str">"!"</span>
+)</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Props & State -->
+    <section class="content-section alt-bg" id="props-state">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-number">06</span>
+                <h2 class="section-title"><span class="gradient-text">Props</span> &amp; <span class="gradient-text">State</span></h2>
+                <p class="section-subtitle">Data is the lifeblood of every React component.</p>
+            </div>
+
+            <div class="props-state-grid">
+                <!-- Props -->
+                <div class="ps-card glass-card reveal-card" id="props-card">
+                    <div class="ps-header props-header">
+                        <i class="fa-solid fa-gift"></i>
+                        <h3>Props (Properties)</h3>
+                    </div>
+                    <div class="ps-body">
+                        <p>Props are <strong>inputs</strong> passed to a component from its parent — like function arguments. They are <strong>read-only</strong> (immutable).</p>
+                        <div class="ps-features">
+                            <div class="ps-feature"><i class="fa-solid fa-arrow-down"></i> Passed from parent → child</div>
+                            <div class="ps-feature"><i class="fa-solid fa-lock"></i> Read-only (cannot be changed)</div>
+                            <div class="ps-feature"><i class="fa-solid fa-sliders"></i> Used to configure components</div>
+                        </div>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-lang">JSX</span>
+                                <span class="code-file">UserCard.jsx</span>
+                            </div>
+                            <pre><code><span class="kw">function</span> <span class="fn">UserCard</span>({ <span class="param">name</span>, <span class="param">role</span>, <span class="param">avatar</span> }) {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div <span class="attr">className</span>=<span class="str">"user-card"</span>&gt;</span>
+      <span class="tag">&lt;img <span class="attr">src</span>=<span class="expr">{avatar}</span> /&gt;</span>
+      <span class="tag">&lt;h3&gt;</span><span class="expr">{name}</span><span class="tag">&lt;/h3&gt;</span>
+      <span class="tag">&lt;p&gt;</span><span class="expr">{role}</span><span class="tag">&lt;/p&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}
+
+<span class="comment">// Parent passes data as props</span>
+<span class="tag">&lt;UserCard
+  <span class="attr">name</span>=<span class="str">"Alice"</span>
+  <span class="attr">role</span>=<span class="str">"Developer"</span>
+  <span class="attr">avatar</span>=<span class="str">"/alice.jpg"</span>
+/&gt;</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- State -->
+                <div class="ps-card glass-card reveal-card" id="state-card">
+                    <div class="ps-header state-header">
+                        <i class="fa-solid fa-database"></i>
+                        <h3>State</h3>
+                    </div>
+                    <div class="ps-body">
+                        <p>State is <strong>internal data</strong> that a component manages itself. When state changes, React <strong>re-renders</strong> the component to reflect the new data.</p>
+                        <div class="ps-features">
+                            <div class="ps-feature"><i class="fa-solid fa-house"></i> Owned by the component</div>
+                            <div class="ps-feature"><i class="fa-solid fa-pen"></i> Can be changed (mutable)</div>
+                            <div class="ps-feature"><i class="fa-solid fa-rotate"></i> Triggers re-render on change</div>
+                        </div>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-lang">JSX</span>
+                                <span class="code-file">Counter.jsx</span>
+                            </div>
+                            <pre><code><span class="kw">import</span> { useState } <span class="kw">from</span> <span class="str">"react"</span>;
+
+<span class="kw">function</span> <span class="fn">Counter</span>() {
+  <span class="kw">const</span> [<span class="param">count</span>, <span class="fn">setCount</span>] = <span class="fn">useState</span>(<span class="num">0</span>);
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div&gt;</span>
+      <span class="tag">&lt;p&gt;</span>Count: <span class="expr">{count}</span><span class="tag">&lt;/p&gt;</span>
+      <span class="tag">&lt;button <span class="attr">onClick</span>=<span class="expr">{() => setCount(count + 1)}</span>&gt;</span>
+        Increment
+      <span class="tag">&lt;/button&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Props vs State comparison -->
+            <div class="ps-comparison glass-card reveal-card">
+                <h3><i class="fa-solid fa-scale-balanced"></i> Props vs State — Quick Reference</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Aspect</th>
+                                <th><i class="fa-solid fa-gift"></i> Props</th>
+                                <th><i class="fa-solid fa-database"></i> State</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Owned by</td>
+                                <td>Parent component</td>
+                                <td>The component itself</td>
+                            </tr>
+                            <tr>
+                                <td>Mutable?</td>
+                                <td><span class="tag tag-old">No (read-only)</span></td>
+                                <td><span class="tag tag-new">Yes (via setter)</span></td>
+                            </tr>
+                            <tr>
+                                <td>Purpose</td>
+                                <td>Configure / pass data down</td>
+                                <td>Track internal data changes</td>
+                            </tr>
+                            <tr>
+                                <td>Triggers re-render?</td>
+                                <td>When parent re-renders</td>
+                                <td>Yes, on every state change</td>
+                            </tr>
+                            <tr>
+                                <td>Analogy</td>
+                                <td>Function parameters</td>
+                                <td>Local variables</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Interactive Demo -->
+            <div class="interactive-demo glass-card reveal-card" id="propsStateDemo">
+                <h3><i class="fa-solid fa-gamepad"></i> Interactive Demo: Props &amp; State</h3>
+                <p>See how props and state work together. Change the props and click the button to update state!</p>
+                <div class="demo-controls">
+                    <div class="demo-input-group">
+                        <label for="demoName">Name (prop):</label>
+                        <input type="text" id="demoName" value="Student" placeholder="Enter a name">
+                    </div>
+                    <div class="demo-input-group">
+                        <label for="demoColor">Theme (prop):</label>
+                        <select id="demoColor">
+                            <option value="#61dafb">React Blue</option>
+                            <option value="#f472b6">Pink</option>
+                            <option value="#34d399">Green</option>
+                            <option value="#fbbf24">Amber</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="demo-output" id="demoOutput">
+                    <div class="demo-card" id="demoCard">
+                        <h4>Hello, <span id="demoOutputName">Student</span>!</h4>
+                        <p>Clicks (state): <span id="demoClickCount">0</span></p>
+                        <button class="btn btn-primary btn-small" id="demoClickBtn">Click me!</button>
+                    </div>
+                </div>
+                <div class="demo-explanation">
+                    <div class="demo-exp-item">
+                        <span class="demo-exp-label">Props:</span> name = "<span id="expName">Student</span>", theme = <span class="demo-color-dot" id="expColor"></span>
+                    </div>
+                    <div class="demo-exp-item">
+                        <span class="demo-exp-label">State:</span> clicks = <span id="expClicks">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Component Lifecycle -->
+    <section class="content-section" id="lifecycle">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-number">07</span>
+                <h2 class="section-title">Component <span class="gradient-text">Lifecycle</span></h2>
+                <p class="section-subtitle">Every component goes through a lifecycle — from birth to removal.</p>
+            </div>
+
+            <div class="lifecycle-visual reveal-card">
+                <div class="lifecycle-phase" id="phase-mount">
+                    <div class="phase-header mount">
+                        <i class="fa-solid fa-seedling"></i>
+                        <h3>Mounting</h3>
+                        <span>Component is created &amp; added to the DOM</span>
+                    </div>
+                    <div class="phase-hooks">
+                        <div class="hook-item">
+                            <code>constructor()</code>
+                            <span>Initialize state</span>
+                        </div>
+                        <div class="hook-item">
+                            <code>render()</code>
+                            <span>Return JSX</span>
+                        </div>
+                        <div class="hook-item">
+                            <code>componentDidMount()</code>
+                            <span>After first render (API calls, etc.)</span>
+                        </div>
+                        <div class="hook-modern">
+                            <i class="fa-solid fa-bolt"></i> Modern: <code>useEffect(() =&gt; {}, [])</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lifecycle-connector">
+                    <i class="fa-solid fa-arrow-down"></i>
+                </div>
+
+                <div class="lifecycle-phase" id="phase-update">
+                    <div class="phase-header update">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                        <h3>Updating</h3>
+                        <span>Component re-renders due to state/prop changes</span>
+                    </div>
+                    <div class="phase-hooks">
+                        <div class="hook-item">
+                            <code>shouldComponentUpdate()</code>
+                            <span>Optimize re-renders</span>
+                        </div>
+                        <div class="hook-item">
+                            <code>render()</code>
+                            <span>Re-render with new data</span>
+                        </div>
+                        <div class="hook-item">
+                            <code>componentDidUpdate()</code>
+                            <span>After re-render completes</span>
+                        </div>
+                        <div class="hook-modern">
+                            <i class="fa-solid fa-bolt"></i> Modern: <code>useEffect(() =&gt; {})</code> (no deps)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lifecycle-connector">
+                    <i class="fa-solid fa-arrow-down"></i>
+                </div>
+
+                <div class="lifecycle-phase" id="phase-unmount">
+                    <div class="phase-header unmount">
+                        <i class="fa-solid fa-trash-can"></i>
+                        <h3>Unmounting</h3>
+                        <span>Component is removed from the DOM</span>
+                    </div>
+                    <div class="phase-hooks">
+                        <div class="hook-item">
+                            <code>componentWillUnmount()</code>
+                            <span>Cleanup (timers, listeners, etc.)</span>
+                        </div>
+                        <div class="hook-modern">
+                            <i class="fa-solid fa-bolt"></i> Modern: <code>useEffect(() =&gt; { return () =&gt; cleanup })</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hooks Quick Reference -->
+            <div class="hooks-ref glass-card reveal-card">
+                <h3><i class="fa-solid fa-anchor"></i> Essential React Hooks</h3>
+                <p>Modern React uses <strong>Hooks</strong> instead of lifecycle methods. Here are the most important ones:</p>
+                <div class="hooks-grid">
+                    <div class="hook-card">
+                        <h4><code>useState</code></h4>
+                        <p>Add state to functional components</p>
+                        <div class="code-block code-small">
+                            <pre><code><span class="kw">const</span> [value, setValue] = <span class="fn">useState</span>(initialValue);</code></pre>
+                        </div>
+                    </div>
+                    <div class="hook-card">
+                        <h4><code>useEffect</code></h4>
+                        <p>Run side effects (API calls, timers, subscriptions)</p>
+                        <div class="code-block code-small">
+                            <pre><code><span class="fn">useEffect</span>(() => {
+  <span class="comment">// runs after render</span>
+  <span class="kw">return</span> () => { <span class="comment">/* cleanup */</span> };
+}, [dependencies]);</code></pre>
+                        </div>
+                    </div>
+                    <div class="hook-card">
+                        <h4><code>useContext</code></h4>
+                        <p>Access context values without prop drilling</p>
+                        <div class="code-block code-small">
+                            <pre><code><span class="kw">const</span> theme = <span class="fn">useContext</span>(ThemeContext);</code></pre>
+                        </div>
+                    </div>
+                    <div class="hook-card">
+                        <h4><code>useRef</code></h4>
+                        <p>Reference DOM elements or persist values</p>
+                        <div class="code-block code-small">
+                            <pre><code><span class="kw">const</span> inputRef = <span class="fn">useRef</span>(<span class="kw">null</span>);
+<span class="comment">// inputRef.current → DOM element</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Quiz -->
+    <section class="content-section alt-bg" id="quiz">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-number">08</span>
+                <h2 class="section-title">Test Your <span class="gradient-text">Knowledge</span></h2>
+                <p class="section-subtitle">Let's see how much you've learned! Answer all 10 questions.</p>
+            </div>
+
+            <div class="quiz-container glass-card" id="quizContainer">
+                <div class="quiz-progress">
+                    <div class="quiz-progress-bar" id="quizProgressBar"></div>
+                </div>
+                <div class="quiz-counter">
+                    Question <span id="quizCurrent">1</span> / <span id="quizTotal">10</span>
+                </div>
+                <div class="quiz-question" id="quizQuestion"></div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <button class="btn btn-primary" id="quizNextBtn" style="display:none;">
+                    Next Question <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="quiz-result glass-card" id="quizResult" style="display:none;">
+                <div class="result-icon" id="resultIcon"></div>
+                <h3 id="resultTitle"></h3>
+                <p id="resultMessage"></p>
+                <div class="result-score">
+                    <span class="score-number" id="resultScore">0</span>
+                    <span class="score-total">/ 10</span>
+                </div>
+                <button class="btn btn-primary" id="quizRetryBtn">
+                    <i class="fa-solid fa-rotate"></i> Try Again
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer" id="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <i class="fa-brands fa-react footer-logo"></i>
+                <span>Learn React</span>
+                <p>An interactive guide to React &amp; Components for students.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Topics Covered</h4>
+                <ul>
+                    <li><a href="#what-is-react">What is React?</a></li>
+                    <li><a href="#why-react">Why React?</a></li>
+                    <li><a href="#components">Components</a></li>
+                    <li><a href="#jsx">JSX</a></li>
+                    <li><a href="#props-state">Props &amp; State</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="https://react.dev" target="_blank">Official React Docs</a></li>
+                    <li><a href="https://react.dev/learn" target="_blank">React Tutorial</a></li>
+                    <li><a href="https://github.com/facebook/react" target="_blank">React GitHub</a></li>
+                    <li><a href="https://nextjs.org" target="_blank">Next.js</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Learn React Guide. Built for learning purposes.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTopBtn" aria-label="Scroll to top">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>

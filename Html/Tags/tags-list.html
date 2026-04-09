@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 All Tags Reference - HTML5 Master</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #475569;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            padding: 0.5rem 1rem;
+            background: white;
+            border-radius: 99px;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            border: 2px solid var(--border);
+            border-radius: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+        }
+
+        .tags-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tag-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .tag-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            border-color: var(--primary);
+        }
+
+        .tag-name {
+            font-family: monospace;
+            font-size: 1.25rem;
+            color: #d946ef;
+            /* Pinkish for tags */
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+            background: #fdf2f8;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem;
+            width: fit-content;
+        }
+
+        .tag-desc {
+            color: var(--secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .tag-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 99px;
+            font-weight: 600;
+            background: #f1f5f9;
+            color: var(--secondary);
+        }
+
+        .badge-block {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-inline {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-meta {
+            background: #f3e8ff;
+            color: #6b21a8;
+        }
+
+        .badge-form {
+            background: #ffedd5;
+            color: #9a3412;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <a href="index.html" class="back-link">← Back to Examples</a>
+            <h1>Complete HTML5 Tag Reference</h1>
+            <p style="color: var(--secondary);">Quickly find definitions for any HTML element.</p>
+        </header>
+
+        <div class="search-box">
+            <input type="text" class="search-input" id="searchInput"
+                placeholder="Search for tags (e.g., div, table, form)...">
+        </div>
+
+        <div class="tags-grid" id="tagsGrid">
+            <!-- Content populated by JS -->
+        </div>
+    </div>
+
+    <script>
+        const tags = [
+            // Metadata
+            { tag: '<html>', desc: 'The root element of an HTML page.', type: 'Root' },
+            { tag: '<head>', desc: 'Container for metadata about the document.', type: 'Meta' },
+            { tag: '<title>', desc: 'Defines the title of the document shown in the browser tab.', type: 'Meta' },
+            { tag: '<meta>', desc: 'Defines metadata about the HTML document.', type: 'Meta' },
+            { tag: '<link>', desc: 'Links to external resources like stylesheets.', type: 'Meta' },
+            { tag: '<style>', desc: 'Defines internal CSS styles.', type: 'Meta' },
+            { tag: '<script>', desc: 'Embedding or referencing executable script (JS).', type: 'Meta' },
+
+            // Sections
+            { tag: '<body>', desc: 'Contains the visible document content.', type: 'Section' },
+            { tag: '<header>', desc: 'Introductory content or navigation links.', type: 'Block' },
+            { tag: '<nav>', desc: 'Set of navigation links.', type: 'Block' },
+            { tag: '<main>', desc: 'The dominant content of the body.', type: 'Block' },
+            { tag: '<section>', desc: 'Thematic grouping of content.', type: 'Block' },
+            { tag: '<article>', desc: 'Independent, self-contained content.', type: 'Block' },
+            { tag: '<aside>', desc: 'Content aside from the content (sidebar).', type: 'Block' },
+            { tag: '<footer>', desc: 'Footer for a section or page.', type: 'Block' },
+            { tag: '<h1>-<h6>', desc: 'HTML headings (1 is most important).', type: 'Block' },
+
+            // Text
+            { tag: '<p>', desc: 'A paragraph.', type: 'Block' },
+            { tag: '<div>', desc: 'Generic flow container (block).', type: 'Block' },
+            { tag: '<span>', desc: 'Generic phrasing container (inline).', type: 'Inline' },
+            { tag: '<br>', desc: 'Single line break.', type: 'Inline' },
+            { tag: '<hr>', desc: 'Thematic break (horizontal rule).', type: 'Block' },
+            { tag: '<strong>', desc: 'Strong importance.', type: 'Inline' },
+            { tag: '<em>', desc: 'Emphasized text.', type: 'Inline' },
+            { tag: '<blockquote>', desc: 'Extended quotation.', type: 'Block' },
+            { tag: '<pre>', desc: 'Preformatted text.', type: 'Block' },
+            { tag: '<code>', desc: 'Code fragment.', type: 'Inline' },
+
+            // Lists
+            { tag: '<ul>', desc: 'Unordered list (bullets).', type: 'Block' },
+            { tag: '<ol>', desc: 'Ordered list (numbers).', type: 'Block' },
+            { tag: '<li>', desc: 'List item.', type: 'Block' },
+            { tag: '<dl>', desc: 'Description list.', type: 'Block' },
+            { tag: '<dt>', desc: 'Term in a description list.', type: 'Block' },
+            { tag: '<dd>', desc: 'Description/value in a list.', type: 'Block' },
+
+            // Media
+            { tag: '<a>', desc: 'Hyperlink anchor.', type: 'Inline' },
+            { tag: '<img>', desc: 'Embeds an image.', type: 'Inline' },
+            { tag: '<figure>', desc: 'Self-contained content with caption.', type: 'Block' },
+            { tag: '<figcaption>', desc: 'Caption for figure.', type: 'Block' },
+            { tag: '<audio>', desc: 'Embeds sound content.', type: 'Block' },
+            { tag: '<video>', desc: 'Embeds video content.', type: 'Block' },
+            { tag: '<iframe>', desc: 'Nested browsing context.', type: 'Block' },
+
+            // Tables
+            { tag: '<table>', desc: 'Data table.', type: 'Block' },
+            { tag: '<caption>', desc: 'Table caption.', type: 'Block' },
+            { tag: '<thead>', desc: 'Group header content in a table.', type: 'Block' },
+            { tag: '<tbody>', desc: 'Group body content in a table.', type: 'Block' },
+            { tag: '<tfoot>', desc: 'Group footer content in a table.', type: 'Block' },
+            { tag: '<tr>', desc: 'Table row.', type: 'Block' },
+            { tag: '<th>', desc: 'Header cell.', type: 'Block' },
+            { tag: '<td>', desc: 'Data cell.', type: 'Block' },
+
+            // Forms
+            { tag: '<form>', desc: 'Input form for user data.', type: 'Form' },
+            { tag: '<input>', desc: 'Input control.', type: 'Form' },
+            { tag: '<textarea>', desc: 'Multiline text control.', type: 'Form' },
+            { tag: '<button>', desc: 'Clickable button.', type: 'Form' },
+            { tag: '<select>', desc: 'Drop-down list.', type: 'Form' },
+            { tag: '<option>', desc: 'Option in a select list.', type: 'Form' },
+            { tag: '<label>', desc: 'Caption for an item.', type: 'Form' },
+            { tag: '<fieldset>', desc: 'Group related elements in form.', type: 'Form' },
+            { tag: '<legend>', desc: 'Caption for fieldset.', type: 'Form' },
+
+            // Interactive
+            { tag: '<details>', desc: 'Disclosure widget.', type: 'Block' },
+            { tag: '<summary>', desc: 'Summary for details.', type: 'Block' },
+            { tag: '<dialog>', desc: 'Dialog box or window.', type: 'Block' }
+        ];
+
+        const grid = document.getElementById('tagsGrid');
+        const searchInput = document.getElementById('searchInput');
+
+        function renderTags(filterText = '') {
+            grid.innerHTML = '';
+            const lowerFilter = filterText.toLowerCase();
+
+            tags.filter(item =>
+                item.tag.includes(lowerFilter) ||
+                item.desc.toLowerCase().includes(lowerFilter) ||
+                item.type.toLowerCase().includes(lowerFilter)
+            ).forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'tag-card';
+
+                let badgeClass = 'tag-badge';
+                if (item.type === 'Block') badgeClass += ' badge-block';
+                else if (item.type === 'Inline') badgeClass += ' badge-inline';
+                else if (item.type === 'Meta') badgeClass += ' badge-meta';
+                else if (item.type === 'Form') badgeClass += ' badge-form';
+
+                card.innerHTML = `
+                    <span class="tag-name">${item.tag.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</span>
+                    <p class="tag-desc">${item.desc}</p>
+                    <span class="${badgeClass}">${item.type}</span>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        renderTags();
+
+        searchInput.addEventListener('input', (e) => {
+            renderTags(e.target.value);
+        });
+    </script>
+</body>
+
+</html>

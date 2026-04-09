@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn all HTML input types with interactive examples">
+    <title>HTML Input Tags Learning</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ====================================
+   HTML Input Tags Learning - Styles
+   Modern Dark Theme with Glassmorphism
+   ==================================== */
+
+/* CSS Variables */
+:root {
+    --primary: #6366f1;
+    --primary-light: #818cf8;
+    --primary-dark: #4f46e5;
+    --secondary: #ec4899;
+    --accent: #06b6d4;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --error: #ef4444;
+    
+    --bg-dark: #0f0f1a;
+    --bg-card: rgba(30, 30, 50, 0.7);
+    --bg-input: rgba(255, 255, 255, 0.05);
+    --bg-hover: rgba(255, 255, 255, 0.1);
+    
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    
+    --border-color: rgba(255, 255, 255, 0.1);
+    --border-focus: rgba(99, 102, 241, 0.5);
+    
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.4);
+    --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.3);
+    
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Background Animation */
+.background-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: 
+        radial-gradient(ellipse at 20% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(236, 72, 153, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(6, 182, 212, 0.08) 0%, transparent 60%);
+    animation: backgroundPulse 15s ease-in-out infinite;
+}
+
+@keyframes backgroundPulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.1);
+    }
+}
+
+/* Container */
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.header {
+    padding: 40px 0;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(99, 102, 241, 0.1) 0%, transparent 100%);
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+}
+
+.logo {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-light) 0%, var(--secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.logo-icon {
+    font-size: 1.2em;
+    -webkit-text-fill-color: initial;
+}
+
+.tagline {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+.clear-all-btn {
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #fca5a5;
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.clear-all-btn:hover {
+    background: rgba(239, 68, 68, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Main Content */
+.main-content {
+    padding: 40px 0;
+}
+
+/* Input Section */
+.input-section {
+    margin-bottom: 60px;
+}
+
+.section-title {
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.section-icon {
+    font-size: 1.3em;
+}
+
+/* Input Grid */
+.input-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+}
+
+/* Input Card */
+.input-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: var(--transition);
+    position: relative;
+}
+
+.input-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.input-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg), var(--shadow-glow);
+    border-color: var(--border-focus);
+}
+
+.input-card:hover::before {
+    opacity: 1;
+}
+
+.card-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.card-header h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.card-header code {
+    font-family: 'Fira Code', 'Consolas', monospace;
+    font-size: 0.85rem;
+    color: var(--accent);
+    background: rgba(6, 182, 212, 0.1);
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+}
+
+.card-body {
+    padding: 24px;
+}
+
+.description {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+/* Input Wrapper */
+.input-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+/* Base Input Styles */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+input[type="search"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="month"],
+input[type="week"],
+textarea,
+select {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px 16px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-family: inherit;
+    transition: var(--transition);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted);
+}
+
+/* Range Input */
+input[type="range"] {
+    flex: 1;
+    min-width: 150px;
+    height: 8px;
+    background: var(--bg-input);
+    border-radius: 4px;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+    transition: var(--transition);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+}
+
+.range-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.range-wrapper input[type="range"] {
+    width: 100%;
+}
+
+.range-value {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--primary-light);
+    text-align: center;
+}
+
+/* Color Input */
+input[type="color"] {
+    width: 60px;
+    height: 50px;
+    padding: 4px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch {
+    border-radius: 4px;
+    border: none;
+}
+
+.color-wrapper {
+    flex-wrap: wrap;
+}
+
+.color-value {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    background: var(--bg-input);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+}
+
+/* Checkbox Styles */
+.checkbox-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    padding: 8px 0;
+}
+
+.checkbox-label input[type="checkbox"] {
+    display: none;
+}
+
+.checkmark {
+    width: 24px;
+    height: 24px;
+    background: var(--bg-input);
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    position: relative;
+    transition: var(--transition);
+}
+
+.checkbox-label input:checked + .checkmark {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.checkmark::after {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 3px;
+    width: 6px;
+    height: 12px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) scale(0);
+    transition: var(--transition);
+}
+
+.checkbox-label input:checked + .checkmark::after {
+    transform: rotate(45deg) scale(1);
+}
+
+/* Radio Styles */
+.radio-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    background: var(--bg-input);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.radio-label:hover {
+    border-color: var(--primary);
+    background: var(--bg-hover);
+}
+
+.radio-label input[type="radio"] {
+    display: none;
+}
+
+.radio-mark {
+    width: 18px;
+    height: 18px;
+    background: transparent;
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    position: relative;
+    transition: var(--transition);
+}
+
+.radio-label input:checked + .radio-mark {
+    border-color: var(--primary);
+}
+
+.radio-mark::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    background: var(--primary);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    transition: var(--transition);
+}
+
+.radio-label input:checked + .radio-mark::after {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Select */
+select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2394a3b8' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+}
+
+select option {
+    background: var(--bg-dark);
+    color: var(--text-primary);
+}
+
+/* File Input */
+.file-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.file-label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.file-label input[type="file"] {
+    display: none;
+}
+
+.file-button {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.file-button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.file-name {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    flex: 1;
+}
+
+/* Hidden Info */
+.hidden-info {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    background: var(--bg-input);
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--border-color);
+    flex: 1;
+}
+
+/* Textarea */
+textarea {
+    width: 100%;
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Meter & Progress */
+.meter-wrapper,
+.progress-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.meter-wrapper input[type="number"],
+.progress-wrapper input[type="number"] {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+meter,
+progress {
+    width: 100%;
+    height: 24px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+meter {
+    background: var(--bg-input);
+}
+
+meter::-webkit-meter-bar {
+    background: var(--bg-input);
+    border-radius: var(--radius-sm);
+}
+
+meter::-webkit-meter-optimum-value {
+    background: linear-gradient(90deg, var(--success), #34d399);
+    border-radius: var(--radius-sm);
+}
+
+meter::-webkit-meter-suboptimum-value {
+    background: linear-gradient(90deg, var(--warning), #fbbf24);
+    border-radius: var(--radius-sm);
+}
+
+meter::-webkit-meter-even-less-good-value {
+    background: linear-gradient(90deg, var(--error), #f87171);
+    border-radius: var(--radius-sm);
+}
+
+progress {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+progress::-webkit-progress-bar {
+    background: var(--bg-input);
+    border-radius: var(--radius-sm);
+}
+
+progress::-webkit-progress-value {
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    border-radius: var(--radius-sm);
+    transition: width 0.3s ease;
+}
+
+/* Output & Calculator */
+.output-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.calc-inputs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.calc-inputs input[type="number"] {
+    width: 80px;
+    flex: 0 0 auto;
+}
+
+.calc-operator,
+.calc-equals {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+output {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 80px;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(236, 72, 153, 0.2));
+    border: 1px solid var(--primary);
+    border-radius: var(--radius-sm);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--primary-light);
+}
+
+/* Button Demos */
+.button-demo-wrapper {
+    flex-wrap: wrap;
+}
+
+.demo-btn {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, var(--secondary), #db2777);
+    border: none;
+    border-radius: var(--radius-sm);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.demo-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(236, 72, 153, 0.4);
+}
+
+.demo-btn:active {
+    transform: scale(0.95);
+}
+
+.click-counter {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    background: var(--bg-input);
+    border-radius: var(--radius-sm);
+}
+
+.demo-submit-btn,
+.demo-reset-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.demo-submit-btn {
+    background: linear-gradient(135deg, var(--success), #059669);
+    color: white;
+}
+
+.demo-reset-btn {
+    background: linear-gradient(135deg, var(--warning), #d97706);
+    color: white;
+}
+
+.demo-submit-btn:hover,
+.demo-reset-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Image Input */
+.image-input-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.image-input-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+input[type="image"] {
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+input[type="image"]:hover {
+    transform: scale(1.05);
+}
+
+.image-coords {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Submit Button */
+.submit-btn {
+    padding: 10px 20px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border: none;
+    border-radius: var(--radius-sm);
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.submit-btn:active {
+    transform: scale(0.95);
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Result Display */
+.result-display {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: var(--radius-sm);
+    animation: fadeIn 0.3s ease;
+}
+
+.result-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--success);
+}
+
+.result-value {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    word-break: break-all;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Footer */
+.footer {
+    padding: 40px 0;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.footer p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+
+.footer-note {
+    font-size: 0.85rem !important;
+    color: var(--text-muted) !important;
+}
+
+/* Toast Notifications */
+.toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.toast {
+    padding: 16px 24px;
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    border-radius: var(--radius-sm);
+    border-left: 4px solid var(--success);
+    box-shadow: var(--shadow-lg);
+    animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.toast.error {
+    border-left-color: var(--error);
+}
+
+.toast-icon {
+    font-size: 1.2rem;
+}
+
+.toast-message {
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+/* Loading State */
+.loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 16px;
+    }
+    
+    .header {
+        padding: 30px 0;
+    }
+    
+    .input-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .input-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    input[type="text"],
+    input[type="password"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="search"],
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    input[type="datetime-local"],
+    input[type="month"],
+    input[type="week"],
+    textarea,
+    select {
+        min-width: 100%;
+    }
+    
+    .submit-btn {
+        width: 100%;
+    }
+    
+    .color-wrapper {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    
+    .color-wrapper input[type="color"] {
+        flex: 0 0 auto;
+    }
+    
+    .button-demo-wrapper {
+        flex-direction: column;
+    }
+    
+    .demo-btn,
+    .demo-submit-btn,
+    .demo-reset-btn {
+        width: 100%;
+    }
+    
+    .click-counter {
+        text-align: center;
+    }
+    
+    .calc-inputs {
+        justify-content: center;
+    }
+    
+    .calc-inputs input[type="number"] {
+        width: 70px;
+    }
+    
+    .toast-container {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+    }
+    
+    .toast {
+        width: 100%;
+    }
+    
+    .radio-group {
+        flex-direction: column;
+    }
+    
+    .radio-label {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .card-header {
+        padding: 16px;
+    }
+    
+    .card-body {
+        padding: 16px;
+    }
+    
+    .section-title {
+        font-size: 1.2rem;
+    }
+    
+    .result-display {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    :root {
+        --border-color: rgba(255, 255, 255, 0.3);
+        --bg-input: rgba(255, 255, 255, 0.1);
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .background-animation {
+        animation: none;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .background-animation,
+    .submit-btn,
+    .clear-all-btn,
+    .toast-container {
+        display: none;
+    }
+    
+    .input-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">
+                <span class="logo-icon">📝</span>
+                HTML Input Tags
+            </h1>
+            <p class="tagline">Learn all HTML input types with interactive examples</p>
+            <button class="clear-all-btn" onclick="clearAllData()">
+                <span>🗑️</span> Clear All Data
+            </button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- Text Input Types Section -->
+            <section class="input-section">
+                <h2 class="section-title">
+                    <span class="section-icon">✏️</span>
+                    Text Input Types
+                </h2>
+                <div class="input-grid">
+                    
+                    <!-- Text Input -->
+                    <div class="input-card" data-input-type="text">
+                        <div class="card-header">
+                            <h3>Text Input</h3>
+                            <code>&lt;input type="text"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Basic single-line text input for general text.</p>
+                            <div class="input-wrapper">
+                                <input type="text" id="input-text" name="text" placeholder="Enter some text...">
+                                <button class="submit-btn" onclick="submitInput('text', 'input-text')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-text">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Password Input -->
+                    <div class="input-card" data-input-type="password">
+                        <div class="card-header">
+                            <h3>Password Input</h3>
+                            <code>&lt;input type="password"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Masked input for sensitive data like passwords.</p>
+                            <div class="input-wrapper">
+                                <input type="password" id="input-password" name="password" placeholder="Enter password...">
+                                <button class="submit-btn" onclick="submitInput('password', 'input-password')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-password">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Email Input -->
+                    <div class="input-card" data-input-type="email">
+                        <div class="card-header">
+                            <h3>Email Input</h3>
+                            <code>&lt;input type="email"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Input with built-in email validation.</p>
+                            <div class="input-wrapper">
+                                <input type="email" id="input-email" name="email" placeholder="example@email.com">
+                                <button class="submit-btn" onclick="submitInput('email', 'input-email')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-email">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tel Input -->
+                    <div class="input-card" data-input-type="tel">
+                        <div class="card-header">
+                            <h3>Telephone Input</h3>
+                            <code>&lt;input type="tel"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Input for phone numbers (shows numeric keyboard on mobile).</p>
+                            <div class="input-wrapper">
+                                <input type="tel" id="input-tel" name="tel" placeholder="+1 234 567 8900">
+                                <button class="submit-btn" onclick="submitInput('tel', 'input-tel')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-tel">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- URL Input -->
+                    <div class="input-card" data-input-type="url">
+                        <div class="card-header">
+                            <h3>URL Input</h3>
+                            <code>&lt;input type="url"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Input with URL validation.</p>
+                            <div class="input-wrapper">
+                                <input type="url" id="input-url" name="url" placeholder="https://example.com">
+                                <button class="submit-btn" onclick="submitInput('url', 'input-url')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-url">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Search Input -->
+                    <div class="input-card" data-input-type="search">
+                        <div class="card-header">
+                            <h3>Search Input</h3>
+                            <code>&lt;input type="search"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Styled for search functionality with clear button.</p>
+                            <div class="input-wrapper">
+                                <input type="search" id="input-search" name="search" placeholder="Search something...">
+                                <button class="submit-btn" onclick="submitInput('search', 'input-search')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-search">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Number Input Types Section -->
+            <section class="input-section">
+                <h2 class="section-title">
+                    <span class="section-icon">🔢</span>
+                    Number Input Types
+                </h2>
+                <div class="input-grid">
+                    
+                    <!-- Number Input -->
+                    <div class="input-card" data-input-type="number">
+                        <div class="card-header">
+                            <h3>Number Input</h3>
+                            <code>&lt;input type="number"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Numeric input with increment/decrement controls.</p>
+                            <div class="input-wrapper">
+                                <input type="number" id="input-number" name="number" placeholder="0" min="0" max="100">
+                                <button class="submit-btn" onclick="submitInput('number', 'input-number')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-number">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Range Input -->
+                    <div class="input-card" data-input-type="range">
+                        <div class="card-header">
+                            <h3>Range Input</h3>
+                            <code>&lt;input type="range"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Slider control for selecting a value within a range.</p>
+                            <div class="input-wrapper range-wrapper">
+                                <input type="range" id="input-range" name="range" min="0" max="100" value="50" oninput="updateRangeValue(this)">
+                                <span class="range-value" id="range-value-display">50</span>
+                                <button class="submit-btn" onclick="submitInput('range', 'input-range')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-range">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Date/Time Input Types Section -->
+            <section class="input-section">
+                <h2 class="section-title">
+                    <span class="section-icon">📅</span>
+                    Date & Time Input Types
+                </h2>
+                <div class="input-grid">
+                    
+                    <!-- Date Input -->
+                    <div class="input-card" data-input-type="date">
+                        <div class="card-header">
+                            <h3>Date Input</h3>
+                            <code>&lt;input type="date"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Date picker for selecting a date.</p>
+                            <div class="input-wrapper">
+                                <input type="date" id="input-date" name="date">
+                                <button class="submit-btn" onclick="submitInput('date', 'input-date')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-date">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Time Input -->
+                    <div class="input-card" data-input-type="time">
+                        <div class="card-header">
+                            <h3>Time Input</h3>
+                            <code>&lt;input type="time"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Time picker for selecting a time.</p>
+                            <div class="input-wrapper">
+                                <input type="time" id="input-time" name="time">
+                                <button class="submit-btn" onclick="submitInput('time', 'input-time')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-time">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Datetime-local Input -->
+                    <div class="input-card" data-input-type="datetime-local">
+                        <div class="card-header">
+                            <h3>DateTime Local</h3>
+                            <code>&lt;input type="datetime-local"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Combined date and time picker.</p>
+                            <div class="input-wrapper">
+                                <input type="datetime-local" id="input-datetime-local" name="datetime-local">
+                                <button class="submit-btn" onclick="submitInput('datetime-local', 'input-datetime-local')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-datetime-local">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Month Input -->
+                    <div class="input-card" data-input-type="month">
+                        <div class="card-header">
+                            <h3>Month Input</h3>
+                            <code>&lt;input type="month"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Picker for selecting a month and year.</p>
+                            <div class="input-wrapper">
+                                <input type="month" id="input-month" name="month">
+                                <button class="submit-btn" onclick="submitInput('month', 'input-month')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-month">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Week Input -->
+                    <div class="input-card" data-input-type="week">
+                        <div class="card-header">
+                            <h3>Week Input</h3>
+                            <code>&lt;input type="week"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Picker for selecting a week of the year.</p>
+                            <div class="input-wrapper">
+                                <input type="week" id="input-week" name="week">
+                                <button class="submit-btn" onclick="submitInput('week', 'input-week')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-week">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Selection Input Types Section -->
+            <section class="input-section">
+                <h2 class="section-title">
+                    <span class="section-icon">☑️</span>
+                    Selection Input Types
+                </h2>
+                <div class="input-grid">
+                    
+                    <!-- Checkbox Input -->
+                    <div class="input-card" data-input-type="checkbox">
+                        <div class="card-header">
+                            <h3>Checkbox Input</h3>
+                            <code>&lt;input type="checkbox"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Boolean checkbox for on/off selections.</p>
+                            <div class="input-wrapper checkbox-wrapper">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="input-checkbox" name="checkbox">
+                                    <span class="checkmark"></span>
+                                    I agree to the terms
+                                </label>
+                                <button class="submit-btn" onclick="submitInput('checkbox', 'input-checkbox', true)">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-checkbox">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Radio Input -->
+                    <div class="input-card" data-input-type="radio">
+                        <div class="card-header">
+                            <h3>Radio Input</h3>
+                            <code>&lt;input type="radio"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Single selection from multiple options.</p>
+                            <div class="input-wrapper radio-wrapper">
+                                <div class="radio-group">
+                                    <label class="radio-label">
+                                        <input type="radio" name="radio-group" value="option1" id="input-radio">
+                                        <span class="radio-mark"></span>
+                                        Option 1
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="radio-group" value="option2">
+                                        <span class="radio-mark"></span>
+                                        Option 2
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="radio-group" value="option3">
+                                        <span class="radio-mark"></span>
+                                        Option 3
+                                    </label>
+                                </div>
+                                <button class="submit-btn" onclick="submitRadio('radio', 'radio-group')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-radio-group">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Select Input -->
+                    <div class="input-card" data-input-type="select">
+                        <div class="card-header">
+                            <h3>Select Dropdown</h3>
+                            <code>&lt;select&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Dropdown menu for selecting options.</p>
+                            <div class="input-wrapper">
+                                <select id="input-select" name="select">
+                                    <option value="">Choose an option...</option>
+                                    <option value="javascript">JavaScript</option>
+                                    <option value="python">Python</option>
+                                    <option value="java">Java</option>
+                                    <option value="csharp">C#</option>
+                                    <option value="cpp">C++</option>
+                                </select>
+                                <button class="submit-btn" onclick="submitInput('select', 'input-select')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-select">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Datalist Input -->
+                    <div class="input-card" data-input-type="datalist">
+                        <div class="card-header">
+                            <h3>Datalist Input</h3>
+                            <code>&lt;input list="..."&gt; + &lt;datalist&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Text input with autocomplete suggestions.</p>
+                            <div class="input-wrapper">
+                                <input type="text" id="input-datalist" name="datalist" list="browsers" placeholder="Type or select...">
+                                <datalist id="browsers">
+                                    <option value="Chrome">
+                                    <option value="Firefox">
+                                    <option value="Safari">
+                                    <option value="Edge">
+                                    <option value="Opera">
+                                </datalist>
+                                <button class="submit-btn" onclick="submitInput('datalist', 'input-datalist')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-datalist">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- File & Color Input Types Section -->
+            <section class="input-section">
+                <h2 class="section-title">
+                    <span class="section-icon">📁</span>
+                    File & Color Input Types
+                </h2>
+                <div class="input-grid">
+                    
+                    <!-- File Input -->
+                    <div class="input-card" data-input-type="file">
+                        <div class="card-header">
+                            <h3>File Input</h3>
+                            <code>&lt;input type="file"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">File picker for uploading files.</p>
+                            <div class="input-wrapper file-wrapper">
+                                <label class="file-label">
+                                    <input type="file" id="input-file" name="file">
+                                    <span class="file-button">📂 Choose File</span>
+                                    <span class="file-name" id="file-name">No file chosen</span>
+                                </label>
+                                <button class="submit-btn" onclick="submitFile('file', 'input-file')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-file">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Color Input -->
+                    <div class="input-card" data-input-type="color">
+                        <div class="card-header">
+                            <h3>Color Input</h3>
+                            <code>&lt;input type="color"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Color picker for selecting colors.</p>
+                            <div class="input-wrapper color-wrapper">
+                                <input type="color" id="input-color" name="color" value="#6366f1">
+                                <span class="color-value" id="color-value-display">#6366f1</span>
+                                <button class="submit-btn" onclick="submitInput('color', 'input-color')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-color">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Special Input Types Section -->
+            <section class="input-section">
+                <h2 class="section-title">
+                    <span class="section-icon">⭐</span>
+                    Special Input Types
+                </h2>
+                <div class="input-grid">
+                    
+                    <!-- Hidden Input -->
+                    <div class="input-card" data-input-type="hidden">
+                        <div class="card-header">
+                            <h3>Hidden Input</h3>
+                            <code>&lt;input type="hidden"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Invisible input for storing data (usually handled by server).</p>
+                            <div class="input-wrapper">
+                                <input type="hidden" id="input-hidden" name="hidden" value="secret-value-123">
+                                <span class="hidden-info">Hidden value: "secret-value-123"</span>
+                                <button class="submit-btn" onclick="submitInput('hidden', 'input-hidden')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-hidden">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Textarea -->
+                    <div class="input-card" data-input-type="textarea">
+                        <div class="card-header">
+                            <h3>Textarea</h3>
+                            <code>&lt;textarea&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Multi-line text input for longer content.</p>
+                            <div class="input-wrapper">
+                                <textarea id="input-textarea" name="textarea" placeholder="Enter your message here..." rows="4"></textarea>
+                                <button class="submit-btn" onclick="submitInput('textarea', 'input-textarea')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-textarea">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Display Elements Section -->
+            <section class="input-section">
+                <h2 class="section-title">
+                    <span class="section-icon">📊</span>
+                    Display Elements
+                </h2>
+                <div class="input-grid">
+                    
+                    <!-- Meter -->
+                    <div class="input-card" data-input-type="meter">
+                        <div class="card-header">
+                            <h3>Meter Element</h3>
+                            <code>&lt;meter&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Displays a scalar value within a known range.</p>
+                            <div class="input-wrapper meter-wrapper">
+                                <input type="number" id="input-meter-value" min="0" max="100" value="60" placeholder="Enter value (0-100)">
+                                <meter id="meter-display" min="0" max="100" low="30" high="70" optimum="80" value="60"></meter>
+                                <button class="submit-btn" onclick="submitMeter('meter', 'input-meter-value')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-meter-value">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress -->
+                    <div class="input-card" data-input-type="progress">
+                        <div class="card-header">
+                            <h3>Progress Element</h3>
+                            <code>&lt;progress&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Shows the progress of a task.</p>
+                            <div class="input-wrapper progress-wrapper">
+                                <input type="number" id="input-progress-value" min="0" max="100" value="45" placeholder="Enter value (0-100)">
+                                <progress id="progress-display" max="100" value="45"></progress>
+                                <button class="submit-btn" onclick="submitProgress('progress', 'input-progress-value')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-progress-value">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Output -->
+                    <div class="input-card" data-input-type="output">
+                        <div class="card-header">
+                            <h3>Output Element</h3>
+                            <code>&lt;output&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Displays the result of a calculation.</p>
+                            <div class="input-wrapper output-wrapper">
+                                <div class="calc-inputs">
+                                    <input type="number" id="calc-num1" value="10" placeholder="Number 1">
+                                    <span class="calc-operator">+</span>
+                                    <input type="number" id="calc-num2" value="20" placeholder="Number 2">
+                                    <span class="calc-equals">=</span>
+                                    <output id="calc-output">30</output>
+                                </div>
+                                <button class="submit-btn" onclick="submitOutput('output', 'calc-output')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-calc-output">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Button Types Section -->
+            <section class="input-section">
+                <h2 class="section-title">
+                    <span class="section-icon">🔘</span>
+                    Button Types
+                </h2>
+                <div class="input-grid">
+                    
+                    <!-- Button -->
+                    <div class="input-card" data-input-type="button">
+                        <div class="card-header">
+                            <h3>Button Element</h3>
+                            <code>&lt;button&gt; / &lt;input type="button"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Clickable button with custom behavior.</p>
+                            <div class="input-wrapper button-demo-wrapper">
+                                <button type="button" id="demo-button" class="demo-btn" onclick="handleButtonClick()">Click Me!</button>
+                                <span class="click-counter" id="click-counter">Clicks: 0</span>
+                                <button class="submit-btn" onclick="submitButton('button', 'demo-button')">Submit Count</button>
+                            </div>
+                            <div class="result-display" id="result-demo-button">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="input-card" data-input-type="submit">
+                        <div class="card-header">
+                            <h3>Submit Button</h3>
+                            <code>&lt;input type="submit"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Submits form data (typically used inside forms).</p>
+                            <div class="input-wrapper">
+                                <input type="submit" id="demo-submit" class="demo-submit-btn" value="Submit Form" onclick="event.preventDefault(); recordSubmitClick();">
+                                <button class="submit-btn" onclick="submitInput('submit', 'demo-submit')">Record</button>
+                            </div>
+                            <div class="result-display" id="result-demo-submit">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reset Button -->
+                    <div class="input-card" data-input-type="reset">
+                        <div class="card-header">
+                            <h3>Reset Button</h3>
+                            <code>&lt;input type="reset"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Resets form fields to their default values.</p>
+                            <div class="input-wrapper">
+                                <input type="reset" id="demo-reset" class="demo-reset-btn" value="Reset Form" onclick="event.preventDefault(); recordResetClick();">
+                                <button class="submit-btn" onclick="submitInput('reset', 'demo-reset')">Record</button>
+                            </div>
+                            <div class="result-display" id="result-demo-reset">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image Button -->
+                    <div class="input-card" data-input-type="image">
+                        <div class="card-header">
+                            <h3>Image Input</h3>
+                            <code>&lt;input type="image"&gt;</code>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Image as a submit button (click coordinates captured).</p>
+                            <div class="input-wrapper image-input-wrapper">
+                                <div class="image-input-container" id="image-input-container">
+                                    <input type="image" id="input-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='50' viewBox='0 0 120 50'%3E%3Crect fill='%236366f1' width='120' height='50' rx='8'/%3E%3Ctext x='60' y='30' text-anchor='middle' fill='white' font-family='sans-serif' font-size='14'%3EClick Me%3C/text%3E%3C/svg%3E" alt="Submit" onclick="event.preventDefault(); recordImageClick(event);">
+                                    <span class="image-coords" id="image-coords">Click coordinates: -</span>
+                                </div>
+                                <button class="submit-btn" onclick="submitImageInput('image', 'input-image')">Submit</button>
+                            </div>
+                            <div class="result-display" id="result-input-image">
+                                <span class="result-label">Submitted:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Built for Learning HTML Input Types 📚</p>
+            <p class="footer-note">All inputs are fully functional and data is stored in the backend</p>
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
